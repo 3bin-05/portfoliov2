@@ -1,4 +1,4 @@
-import { Download, ArrowUpRight } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { KineticProfile } from '../components/KineticProfile';
 
 interface AboutProps {
@@ -100,29 +100,19 @@ export function About({ playClick, playType }: AboutProps) {
                 held by the <span className="italic text-[var(--text-primary)]">College of Engineering Adoor</span>, applying rapid product thinking and full-stack execution under pressure.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-4">
+              <div className="pt-4">
                 <a
                   href="/Resume/Resume.pdf"
-                  download="Ebin_Reji_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={playClick}
                   onMouseEnter={playType}
                   className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)]/50 font-sans font-medium text-xs md:text-sm active:scale-95 transition-all cursor-pointer shadow-xs"
-                  aria-label="Download Ebin Reji's Resume PDF"
+                  aria-label="View Ebin Reji's Resume PDF"
                 >
-                  <Download size={14} className="text-[var(--text-secondary)] group-hover:text-[var(--color-accent)] transition-colors" />
-                  <span>Download Resume</span>
+                  <FileText size={14} className="text-[var(--text-secondary)] group-hover:text-[var(--color-accent)] transition-colors" />
+                  <span>View Resume</span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={playClick}
-                  onMouseEnter={playType}
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--hero-btn-primary-bg)] text-[var(--hero-btn-primary-text)] font-sans font-semibold text-xs md:text-sm tracking-wide transition-all duration-300 hover:opacity-90 hover:scale-[1.02] active:scale-95 shadow-xs cursor-pointer"
-                  aria-label="More About Me"
-                >
-                  <span>More About Me</span>
-                  <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </button>
               </div>
             </div>
           </div>
