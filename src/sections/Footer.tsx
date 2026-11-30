@@ -177,10 +177,9 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
             </ul>
           </div>
 
-          {/* Column 3: CONNECT & Send a message (Col-span 4) */}
-          <div className="md:col-span-4 flex flex-col justify-between">
-            <div>
-              {/* Section Header with Line */}
+            {/* Column 3: CONNECT (Col-span 4) */}
+          <div className="md:col-span-4">
+            {/* Section Header with Line */}
               <div className="flex items-center gap-3 mb-6">
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#dccfb3]">
                   CONNECT
@@ -255,21 +254,6 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                   </button>
                 </li>
               </ul>
-            </div>
-
-            {/* Send a message Pill Button */}
-            <div className="mt-8">
-              <button
-                onClick={() => {
-                  playClick();
-                  onContactClick?.();
-                }}
-                onMouseEnter={playType}
-                className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-[#dccfb3]/40 hover:border-[#dccfb3] bg-transparent hover:bg-[#dccfb3]/10 text-xs font-mono text-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-              >
-                Send a message
-              </button>
-            </div>
           </div>
 
         </div>
@@ -289,51 +273,9 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
           {/* Bottom Bar: Copyright Credits & Back to Top */}
           <div className="relative z-10 -mt-5 sm:-mt-8 md:-mt-10 pb-2 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
             
-            {/* Copyright & Tech Stack Credits */}
+            {/* Copyright */}
             <div className="flex items-center flex-wrap gap-1 text-center sm:text-left justify-center sm:justify-start">
-              <span>© {CURRENT_YEAR} Ebin Reji — Designed with </span>
-              <span className="inline-flex items-center text-[var(--text-primary)] font-semibold gap-1">
-                <svg viewBox="13 18 85 78" width="15" height="14" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-                  <path d="M89.6992 93.695C94.3659 97.195 101.366 94.8617 94.9492 88.445C75.6992 69.7783 79.7825 18.445 55.8659 18.445C31.9492 18.445 36.0325 69.7783 16.7825 88.445C9.78251 95.445 17.3658 97.195 22.0325 93.695C40.1159 81.445 38.9492 59.8617 55.8659 59.8617C72.7825 59.8617 71.6159 81.445 89.6992 93.695Z" fill="#3186FF" />
-                  <mask id="antigravity-mask" maskUnits="userSpaceOnUse" x="13" y="18" width="85" height="78" style={{ maskType: 'alpha' }}>
-                    <path d="M89.6992 93.695C94.3659 97.195 101.366 94.8617 94.9492 88.445C75.6992 69.7783 79.7825 18.445 55.8659 18.445C31.9492 18.445 36.0325 69.7783 16.7825 88.445C9.78251 95.445 17.3658 97.195 22.0325 93.695C40.1159 81.445 38.9492 59.8617 55.8659 59.8617C72.7825 59.8617 71.6159 81.445 89.6992 93.695Z" fill="black" />
-                  </mask>
-                  <g mask="url(#antigravity-mask)">
-                    <g filter="url(#ag-filter0)"><ellipse cx="22.7873" cy="26.8098" rx="22.7873" ry="26.8098" transform="matrix(-0.112784 0.99362 -0.99362 -0.112781 66.2473 -15.5344)" fill="#FFE432" /></g>
-                    <g filter="url(#ag-filter1)"><ellipse cx="96.491" cy="35.1231" rx="29.5007" ry="30.1492" transform="rotate(76.9243 96.491 35.1231)" fill="#FC413D" /></g>
-                    <g filter="url(#ag-filter2)"><ellipse cx="9.02988" cy="41.6647" rx="30.832" ry="39.9417" transform="rotate(74.1257 9.02988 41.6647)" fill="#00B95C" /></g>
-                    <g filter="url(#ag-filter3)"><ellipse cx="9.02988" cy="41.6647" rx="30.832" ry="39.9417" transform="rotate(74.1257 9.02988 41.6647)" fill="#00B95C" /></g>
-                    <g filter="url(#ag-filter4)"><ellipse cx="11.2212" cy="42.8915" rx="30.22" ry="33.2695" transform="rotate(45.6065 11.2212 42.8915)" fill="#00B95C" /></g>
-                    <g filter="url(#ag-filter5)"><ellipse cx="75.7546" cy="104.822" rx="29.0177" ry="27.943" transform="rotate(76.9243 75.7546 104.822)" fill="#3186FF" /></g>
-                    <g filter="url(#ag-filter6)"><ellipse cx="33.5661" cy="35.4043" rx="33.5661" ry="35.4043" transform="matrix(-0.409539 0.912293 -0.912294 -0.409537 101.25 -15.1674)" fill="#FBBC04" /></g>
-                    <g filter="url(#ag-filter7)"><path d="M2.56802 149.695C-15.8116 142.48 15.5987 83.1163 23.4093 63.2203C31.22 43.3244 52.4514 33.0447 70.831 40.26C89.2107 47.4753 110.996 87.2162 103.185 107.112C95.3742 127.008 20.9477 156.91 2.56802 149.695Z" fill="#3186FF" /></g>
-                    <g filter="url(#ag-filter8)"><path d="M113.934 75.8079C109.013 81.5509 96.1724 78.6224 85.253 69.2667C74.3335 59.911 69.4704 47.6711 74.391 41.928C79.3116 36.185 92.1525 39.1136 103.072 48.4692C113.991 57.8249 118.855 70.0648 113.934 75.8079Z" fill="#749BFF" /></g>
-                    <g filter="url(#ag-filter9)"><ellipse cx="92.611" cy="23.7962" rx="44.2411" ry="27.5016" transform="rotate(34.0763 92.611 23.7962)" fill="#FC413D" /></g>
-                    <g filter="url(#ag-filter10)"><ellipse cx="23.4949" cy="29.5887" rx="23.7071" ry="13.7869" transform="rotate(112.516 23.4949 29.5887)" fill="#FFEE48" /></g>
-                  </g>
-                  <defs>
-                    <filter id="ag-filter0" x="2.49348" y="-26.5423" width="69.0899" height="61.2525" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="3.89034" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter1" x="28.7524" y="-32.0333" width="135.477" height="134.313" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="18.8078" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter2" x="-62.2884" y="-21.9253" width="142.637" height="127.18" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="15.9884" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter3" x="-62.2884" y="-21.9253" width="142.637" height="127.18" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="15.9884" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter4" x="-52.5697" y="-20.8346" width="127.582" height="127.452" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="15.9884" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter5" x="17.3619" y="45.4646" width="116.786" height="118.715" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="15.1937" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter6" x="-7.44765" y="-60.4737" width="125.303" height="122.858" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="13.7698" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter7" x="-27.7086" y="13.3597" width="157.119" height="162.029" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="12.297" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter8" x="50.4638" y="16.981" width="87.3973" height="83.7738" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="11.0036" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter9" x="34.2604" y="-28.457" width="116.701" height="104.506" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="9.29385" result="effect1_foregroundBlur" /></filter>
-                    <filter id="ag-filter10" x="-15.1522" y="-15.9493" width="77.2941" height="91.076" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB"><feFlood floodOpacity="0" result="BackgroundImageFix" /><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /><feGaussianBlur stdDeviation="11.5027" result="effect1_foregroundBlur" /></filter>
-                  </defs>
-                </svg>
-                Antigravity
-              </span>
-              <span>and Powered by</span>
-              <span className="inline-flex items-center text-[var(--text-primary)] font-semibold gap-0.5">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" className="shrink-0 text-[var(--text-primary)]">
-                  <path d="M24 22.525H0L12 1.475L24 22.525Z" />
-                </svg>
-                Vercel
-              </span>
+              <span>© {CURRENT_YEAR} Ebin Reji</span>
             </div>
 
             {/* Back to Top Pill Button */}
