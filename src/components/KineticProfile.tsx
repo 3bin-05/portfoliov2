@@ -74,6 +74,9 @@ export function KineticProfile({ playClick, playType }: KineticProfileProps) {
               className="w-full h-auto object-cover relative z-10"
             />
           </picture>
+
+          {/* Bottom Fade Gradient to blend portrait seamlessly */}
+          <div className="absolute inset-x-0 -bottom-px h-20 sm:h-24 z-20 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/70 to-transparent pointer-events-none transition-colors duration-500" />
         </div>
       </div>
     </div>
