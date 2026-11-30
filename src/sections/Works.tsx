@@ -292,9 +292,9 @@ export function Works({ playClick, playType }: WorksProps) {
                   {/* Default Subtle Vignette overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-60 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
 
-                  {/* Customized Hackathon Stamp (Top-Right Corner) */}
+                  {/* Customized Hackathon Stamp (Top-Left Corner) */}
                   {project.award && (
-                    <div className="absolute top-3 right-3 z-10 pointer-events-none rotate-12 group-hover:opacity-0 group-hover:scale-90 transition-all duration-300">
+                    <div className="absolute top-3 left-3 z-10 pointer-events-none -rotate-12 group-hover:opacity-0 group-hover:scale-90 transition-all duration-300">
                       <HackathonStamp {...getHackathonStampProps(project)} />
                     </div>
                   )}
