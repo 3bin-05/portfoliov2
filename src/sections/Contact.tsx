@@ -101,7 +101,7 @@ export function Contact({ playClick, playType, onContactClick }: ContactProps) {
                     onMouseEnter={playType}
                     className="group flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] text-xs font-mono tracking-wider uppercase font-semibold transition-all active:scale-95 cursor-pointer w-full sm:w-auto"
                   >
-                    <GithubIcon size={13} className="text-zinc-400 group-hover:text-[var(--color-accent)] transition-colors" />
+                    <GithubIcon size={13} className="text-[var(--text-secondary)] group-hover:text-[var(--color-accent)] transition-colors" />
                     <span>GitHub</span>
                   </a>
                 </div>

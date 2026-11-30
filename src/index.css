@@ -70,14 +70,46 @@
   --commit-level-4: #DCCFB3;
 }
 
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    color-scheme: light;
+    --bg-primary: #F4F4F4;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #EBEBEB;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --text-primary: #121212;
+    --text-secondary: #525252;
+    --text-hover: #000000;
+    --color-accent: #2C2C2C;
+    --bg-hero: #F4F4F4;
+
+    --hero-bg: #F7F5F0;
+    --hero-cream: #141414;
+    --hero-cream-muted: rgba(20, 20, 20, 0.72);
+    --hero-cream-border: rgba(20, 20, 20, 0.16);
+    --hero-cream-badge-bg: rgba(20, 20, 20, 0.04);
+    --hero-headline: #161616;
+    --hero-btn-primary-bg: #161616;
+    --hero-btn-primary-text: #F7F5F0;
+    --hero-btn-secondary-border: rgba(20, 20, 20, 0.3);
+    --hero-btn-secondary-text: #161616;
+    --hero-divider: rgba(20, 20, 20, 0.14);
+
+    --commit-level-1: #e2e8f0;
+    --commit-level-2: #cbd5e1;
+    --commit-level-3: #94a3b8;
+    --commit-level-4: #475569;
+  }
+}
+
 :root.light {
   color-scheme: light;
   --bg-primary: #F4F4F4;
   --bg-card: #FFFFFF;
   --bg-elevated: #EBEBEB;
-  --border-color: rgba(0, 0, 0, 0.08);
+  --border-color: rgba(0, 0, 0, 0.1);
   --text-primary: #121212;
-  --text-secondary: #6B6B6B;
+  --text-secondary: #525252;
   --text-hover: #000000;
   --color-accent: #2C2C2C;
   --bg-hero: #F4F4F4;
@@ -85,7 +117,7 @@
   /* Hero Section Theme Tokens for Light Mode */
   --hero-bg: #F7F5F0;
   --hero-cream: #141414;
-  --hero-cream-muted: rgba(20, 20, 20, 0.68);
+  --hero-cream-muted: rgba(20, 20, 20, 0.72);
   --hero-cream-border: rgba(20, 20, 20, 0.16);
   --hero-cream-badge-bg: rgba(20, 20, 20, 0.04);
   --hero-headline: #161616;
