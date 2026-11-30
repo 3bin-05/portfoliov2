@@ -332,7 +332,7 @@ export function Works({ playClick, playType }: WorksProps) {
                         {project.category}
                       </span>
                       {project.award && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-300 text-[10px] font-mono font-medium">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/35 text-[var(--color-accent)] text-[10px] font-mono font-medium">
                           <Trophy size={10} />
                           <span>{project.award}</span>
                         </span>
@@ -429,7 +429,7 @@ export function Works({ playClick, playType }: WorksProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={playClick}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 text-[10px] md:text-xs font-sans font-medium transition-all active:scale-95 cursor-pointer shrink-0"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--color-accent)]/35 bg-[var(--color-accent)]/10 text-[var(--color-accent)] hover:bg-[var(--color-accent)]/20 text-[10px] md:text-xs font-sans font-medium transition-all active:scale-95 cursor-pointer shrink-0"
                           title={project.award ? `View ${project.award}` : undefined}
                         >
                           <Trophy size={11} />
