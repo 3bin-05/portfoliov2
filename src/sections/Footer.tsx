@@ -12,44 +12,53 @@ interface FooterProps {
 }
 
 export function Footer({ playClick, playType, onContactClick, onCopyrightClick }: FooterProps) {
-  
   const scrollToTop = () => {
     playClick();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="w-full pt-10 pb-16 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden">
-      
-      <div className="max-w-7xl mx-auto flex flex-col gap-8">
+    <footer className="w-full pt-12 pb-8 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden border-t border-[var(--border-color)]">
+      <div className="max-w-7xl mx-auto flex flex-col gap-10">
         
-        {/* Top Section */}
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8">
+        {/* Top 3-Column Grid: MENU | INDEX | CONNECT */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14">
           
-          {/* Logo / Subtext */}
-          <div className="space-y-5">
+          {/* Column 1: MENU (Col-span 5) */}
+          <div className="md:col-span-5 flex flex-col justify-between">
             <div>
+              {/* Section Header with Line */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#dccfb3]">
+                  MENU
+                </span>
+                <div className="h-px bg-[#dccfb3]/20 flex-1" />
+              </div>
+
+              {/* Japanese Typography & Subtext */}
               <h3 
-                className="font-semibold text-[54px] md:text-[64px] lg:text-[72px] leading-none text-[var(--color-accent)] tracking-[-0.03em] m-0"
+                className="font-semibold text-4xl sm:text-5xl lg:text-6xl leading-none text-[#dccfb3] tracking-tight m-0"
                 style={{ fontFamily: '"Noto Serif JP", var(--font-serif), serif' }}
               >
                 エビン・レジ
               </h3>
+
               <div 
-                className="font-mono text-[16px] uppercase mt-2.5"
-                style={{ color: '#D7D7D7', letterSpacing: '0.35em' }}
+                className="font-mono text-xs uppercase mt-3 tracking-[0.35em]"
+                style={{ color: '#D7D7D7' }}
               >
                 EBIN REJI
               </div>
-              <p className="font-mono text-sm text-[var(--text-secondary)] leading-relaxed max-w-xs mt-[22px] mb-0">
+
+              <p className="font-mono text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm mt-5 mb-0">
                 Computer Science Student • UI/UX • Web Development
               </p>
             </div>
-            
-            {/* Socials Section */}
-            <div className="space-y-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)] block">
-                Socials
+
+            {/* Social Icons Row */}
+            <div className="mt-8">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#71717a] block mb-2.5">
+                SOCIALS
               </span>
               <div className="flex items-center gap-2">
                 <a
@@ -58,7 +67,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                   rel="noopener noreferrer"
                   onClick={playClick}
                   onMouseEnter={playType}
-                  className="flex items-center justify-center p-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   title="GitHub"
                   aria-label="GitHub"
                 >
@@ -70,7 +79,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                   rel="noopener noreferrer"
                   onClick={playClick}
                   onMouseEnter={playType}
-                  className="flex items-center justify-center p-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   title="LinkedIn"
                   aria-label="LinkedIn"
                 >
@@ -82,7 +91,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                   rel="noopener noreferrer"
                   onClick={playClick}
                   onMouseEnter={playType}
-                  className="flex items-center justify-center p-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   title="X (Twitter)"
                   aria-label="X (Twitter)"
                 >
@@ -94,7 +103,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                   rel="noopener noreferrer"
                   onClick={playClick}
                   onMouseEnter={playType}
-                  className="flex items-center justify-center p-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
                   title="Instagram"
                   aria-label="Instagram"
                 >
@@ -104,49 +113,82 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
             </div>
           </div>
 
-          {/* Nav / Social Links Columns */}
-          <div className="grid grid-cols-2 gap-12 md:gap-24">
-            
-            {/* Navigation Column */}
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-primary)] block">
-                Index
+          {/* Column 2: INDEX (Col-span 3) */}
+          <div className="md:col-span-3">
+            {/* Section Header with Line */}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#dccfb3]">
+                INDEX
               </span>
-              <ul className="space-y-2 text-sm font-mono">
-                <li>
-                  <a href="#" onClick={(e) => { e.preventDefault(); scrollToTop(); }} className="hover:text-[var(--color-accent)] transition-colors">
-                    Top
-                  </a>
-                </li>
-                <li>
-                  <a href="#works" onMouseEnter={playType} className="hover:text-[var(--color-accent)] transition-colors">
-                    Projects
-                  </a>
-                </li>
-                <li>
-                  <a href="#about" onMouseEnter={playType} className="hover:text-[var(--color-accent)] transition-colors">
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a href="#events" onMouseEnter={playType} className="hover:text-[var(--color-accent)] transition-colors">
-                    Experience
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" onMouseEnter={playType} className="hover:text-[var(--color-accent)] transition-colors">
-                    Contact
-                  </a>
-                </li>
-              </ul>
+              <div className="h-px bg-[#dccfb3]/20 flex-1" />
             </div>
 
-            {/* Social Connect Column */}
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-primary)] block">
-                Connect
-              </span>
-              <ul className="space-y-2 text-sm font-mono">
+            <ul className="space-y-3 font-mono text-sm">
+              <li>
+                <a 
+                  href="#" 
+                  onClick={(e) => { e.preventDefault(); scrollToTop(); }} 
+                  onMouseEnter={playType}
+                  className="text-[var(--text-secondary)] hover:text-[#dccfb3] transition-colors inline-block"
+                >
+                  Top
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#works" 
+                  onClick={playClick}
+                  onMouseEnter={playType} 
+                  className="text-[var(--text-secondary)] hover:text-[#dccfb3] transition-colors inline-block"
+                >
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#about" 
+                  onClick={playClick}
+                  onMouseEnter={playType} 
+                  className="text-[var(--text-secondary)] hover:text-[#dccfb3] transition-colors inline-block"
+                >
+                  About
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#events" 
+                  onClick={playClick}
+                  onMouseEnter={playType} 
+                  className="text-[var(--text-secondary)] hover:text-[#dccfb3] transition-colors inline-block"
+                >
+                  Experience
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#contact" 
+                  onClick={playClick}
+                  onMouseEnter={playType} 
+                  className="text-[var(--text-secondary)] hover:text-[#dccfb3] transition-colors inline-block"
+                >
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: CONNECT & Send a message (Col-span 4) */}
+          <div className="md:col-span-4 flex flex-col justify-between">
+            <div>
+              {/* Section Header with Line */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#dccfb3]">
+                  CONNECT
+                </span>
+                <div className="h-px bg-[#dccfb3]/20 flex-1" />
+              </div>
+
+              <ul className="space-y-3 font-mono text-sm">
                 <li>
                   <button
                     onClick={() => {
@@ -154,9 +196,9 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                       onContactClick?.();
                     }}
                     onMouseEnter={playType}
-                    className="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 text-[inherit]"
+                    className="hover:text-[#dccfb3] text-[var(--text-secondary)] transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-[inherit]"
                   >
-                    <Mail size={14} />
+                    <Mail size={13} className="shrink-0 text-[#dccfb3]/80" />
                     <span>Email</span>
                   </button>
                 </li>
@@ -167,9 +209,9 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                     rel="noopener noreferrer"
                     onClick={playClick}
                     onMouseEnter={playType}
-                    className="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1.5"
+                    className="hover:text-[#dccfb3] text-[var(--text-secondary)] transition-colors flex items-center gap-2"
                   >
-                    <GithubIcon size={14} />
+                    <GithubIcon size={13} className="shrink-0 text-[#dccfb3]/80" />
                     <span>GitHub</span>
                   </a>
                 </li>
@@ -180,9 +222,9 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                     rel="noopener noreferrer"
                     onClick={playClick}
                     onMouseEnter={playType}
-                    className="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1.5"
+                    className="hover:text-[#dccfb3] text-[var(--text-secondary)] transition-colors flex items-center gap-2"
                   >
-                    <LinkedinIcon size={14} />
+                    <LinkedinIcon size={13} className="shrink-0 text-[#dccfb3]/80" />
                     <span>LinkedIn</span>
                   </a>
                 </li>
@@ -193,9 +235,9 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                     rel="noopener noreferrer"
                     onClick={playClick}
                     onMouseEnter={playType}
-                    className="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1.5"
+                    className="hover:text-[#dccfb3] text-[var(--text-secondary)] transition-colors flex items-center gap-2"
                   >
-                    <InstagramIcon size={14} />
+                    <InstagramIcon size={13} className="shrink-0 text-[#dccfb3]/80" />
                     <span>Instagram</span>
                   </a>
                 </li>
@@ -206,25 +248,49 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                       onCopyrightClick?.();
                     }}
                     onMouseEnter={playType}
-                    className="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 text-[inherit]"
+                    className="hover:text-[#dccfb3] text-[var(--text-secondary)] transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-[inherit]"
                   >
-                    <Scale size={14} />
+                    <Scale size={13} className="shrink-0 text-[#dccfb3]/80" />
                     <span>Copyright & Usage</span>
                   </button>
                 </li>
               </ul>
             </div>
 
+            {/* Send a message Pill Button */}
+            <div className="mt-8">
+              <button
+                onClick={() => {
+                  playClick();
+                  onContactClick?.();
+                }}
+                onMouseEnter={playType}
+                className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-[#dccfb3]/40 hover:border-[#dccfb3] bg-transparent hover:bg-[#dccfb3]/10 text-xs font-mono text-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              >
+                Send a message
+              </button>
+            </div>
           </div>
 
         </div>
 
-        {/* Bottom Section (Credits + Top Button) */}
-        <div className="border-t border-[var(--border-color)] pt-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono tracking-tight text-center sm:text-left">
+        {/* Bottom Giant Watermark + Overlay Bar */}
+        <div className="relative w-full pt-8 sm:pt-12 select-none">
           
-          {/* Main Copyright & Tech Stack Credits */}
-          <div className="space-y-1 sm:space-y-0 sm:flex sm:flex-wrap sm:gap-x-2 sm:gap-y-1 text-[var(--text-secondary)]">
-            <span className="flex items-center flex-wrap gap-1 justify-center sm:justify-start">
+          {/* Giant EBIN REJI Typography Watermark */}
+          <div 
+            className="w-full flex items-baseline justify-between font-sans font-black uppercase tracking-[-0.02em] leading-[0.78] text-[clamp(4.2rem,19.2vw,22rem)] bg-gradient-to-b from-[#dccfb3]/45 via-[#dccfb3]/15 to-[#dccfb3]/0 bg-clip-text text-transparent select-none pointer-events-none"
+            aria-hidden="true"
+          >
+            <span className="tracking-[-0.01em]">EBIN</span>
+            <span className="tracking-[-0.01em]">REJI</span>
+          </div>
+
+          {/* Bottom Bar: Copyright Credits & Back to Top */}
+          <div className="relative z-10 -mt-5 sm:-mt-8 md:-mt-10 pb-2 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
+            
+            {/* Copyright & Tech Stack Credits */}
+            <div className="flex items-center flex-wrap gap-1 text-center sm:text-left justify-center sm:justify-start">
               <span>© {CURRENT_YEAR} Ebin Reji — Designed with </span>
               <span className="inline-flex items-center text-[var(--text-primary)] font-semibold gap-1">
                 <svg viewBox="13 18 85 78" width="15" height="14" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
@@ -268,17 +334,19 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
                 </svg>
                 Vercel
               </span>
-            </span>
+            </div>
+
+            {/* Back to Top Pill Button */}
+            <button
+              onClick={scrollToTop}
+              onMouseEnter={playType}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)]/90 backdrop-blur-xs text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] text-xs font-mono transition-all cursor-pointer group shadow-sm shrink-0"
+            >
+              <span>Back to Top</span>
+              <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />
+            </button>
+
           </div>
-          {/* Scroll to Top Trigger */}
-          <button
-            onClick={scrollToTop}
-            onMouseEnter={playType}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-primary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all cursor-pointer group"
-          >
-            <span>Back to Top</span>
-            <ArrowUp size={13} className="group-hover:-translate-y-0.5 transition-transform" />
-          </button>
 
         </div>
 
