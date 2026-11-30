@@ -18,7 +18,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
   };
 
   return (
-    <footer className="w-full pt-12 pb-8 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden border-t border-[var(--border-color)]">
+    <footer className="w-full pt-4 pb-8 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-6">
         
         {/* Top 3-Column Grid: PROFILE | INDEX | CONNECT */}
