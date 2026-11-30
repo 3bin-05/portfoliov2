@@ -1,5 +1,5 @@
 import { ArrowUp, Mail, Scale } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon, XIcon } from '../components/SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '../components/SocialIcons';
 
 // Auto-updates each calendar year without a build change
 const CURRENT_YEAR = new Date().getFullYear();
@@ -19,98 +19,39 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
 
   return (
     <footer className="w-full pt-12 pb-8 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden border-t border-[var(--border-color)]">
-      <div className="max-w-7xl mx-auto flex flex-col gap-10">
+      <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-6">
         
-        {/* Top 3-Column Grid: MENU | INDEX | CONNECT */}
+        {/* Top 3-Column Grid: PROFILE | INDEX | CONNECT */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14">
           
-          {/* Column 1: MENU (Col-span 5) */}
-          <div className="md:col-span-5 flex flex-col justify-between">
-            <div>
-              {/* Section Header with Line */}
-              <div className="flex items-center gap-3 mb-6">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#dccfb3]">
-                  MENU
-                </span>
-                <div className="h-px bg-[#dccfb3]/20 flex-1" />
-              </div>
-
-              {/* Japanese Typography & Subtext */}
-              <h3 
-                className="font-semibold text-4xl sm:text-5xl lg:text-6xl leading-none text-[#dccfb3] tracking-tight m-0"
-                style={{ fontFamily: '"Noto Serif JP", var(--font-serif), serif' }}
-              >
-                エビン・レジ
-              </h3>
-
-              <div 
-                className="font-mono text-xs uppercase mt-3 tracking-[0.35em]"
-                style={{ color: '#D7D7D7' }}
-              >
-                EBIN REJI
-              </div>
-
-              <p className="font-mono text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm mt-5 mb-0">
-                Computer Science Student • UI/UX • Web Development
-              </p>
-            </div>
-
-            {/* Social Icons Row */}
-            <div className="mt-8">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#71717a] block mb-2.5">
-                SOCIALS
+          {/* Column 1: PROFILE (Col-span 5) */}
+          <div className="md:col-span-5">
+            {/* Section Header with Line */}
+            <div className="flex items-center gap-3 mb-6">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#dccfb3]">
+                PROFILE
               </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href="https://github.com/3bin-05"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={playClick}
-                  onMouseEnter={playType}
-                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  title="GitHub"
-                  aria-label="GitHub"
-                >
-                  <GithubIcon size={14} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/ebin-reji/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={playClick}
-                  onMouseEnter={playType}
-                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  title="LinkedIn"
-                  aria-label="LinkedIn"
-                >
-                  <LinkedinIcon size={14} />
-                </a>
-                <a
-                  href="https://x.com/simply_ebin05"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={playClick}
-                  onMouseEnter={playType}
-                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  title="X (Twitter)"
-                  aria-label="X (Twitter)"
-                >
-                  <XIcon size={14} />
-                </a>
-                <a
-                  href="https://www.instagram.com/_simply._.ebin_?igsh=MWZkOTdoZnJvOG1pdw=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={playClick}
-                  onMouseEnter={playType}
-                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[#dccfb3] hover:border-[#dccfb3] transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                  title="Instagram"
-                  aria-label="Instagram"
-                >
-                  <InstagramIcon size={14} />
-                </a>
-              </div>
+              <div className="h-px bg-[#dccfb3]/20 flex-1" />
             </div>
+
+            {/* Japanese Typography & Subtext */}
+            <h3 
+              className="font-semibold text-4xl sm:text-5xl lg:text-6xl leading-none text-[#dccfb3] tracking-tight m-0"
+              style={{ fontFamily: '"Noto Serif JP", var(--font-serif), serif' }}
+            >
+              エビン・レジ
+            </h3>
+
+            <div 
+              className="font-mono text-xs uppercase mt-3 tracking-[0.35em]"
+              style={{ color: '#D7D7D7' }}
+            >
+              EBIN REJI
+            </div>
+
+            <p className="font-mono text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm mt-5 mb-0">
+              Computer Science Student • UI/UX • Web Development
+            </p>
           </div>
 
           {/* Column 2: INDEX (Col-span 3) */}
@@ -259,7 +200,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
         </div>
 
         {/* Bottom Giant Watermark + Overlay Bar */}
-        <div className="relative w-full pt-8 sm:pt-12 select-none">
+        <div className="relative w-full pt-0 sm:pt-2 select-none">
           
           {/* Giant EBIN REJI Typography Watermark */}
           <div 
