@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { m } from 'framer-motion';
 import { ExternalLink, FileText, ArrowUpRight, Trophy, Play, RefreshCw, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
+import { HackathonStamp } from '@/components/ui/stamp';
 import { fetchProjectsFromSheet, COMING_SOON_PROJECT } from '../data/projects';
 import type { Project } from '../data/projects';
 
@@ -13,6 +14,49 @@ interface WorksProps {
 const CACHE_KEY = 'portfolio_dynamic_projects';
 
 const SKELETON_ASPECTS = ['3/4', '4/3', '4/3', '4/3', '3/4', '4/3'];
+
+/**
+ * Derives customized curved stamp text from a project's award & awardLabel fields.
+ */
+function getHackathonStampProps(project: Project) {
+  const rawAward = (project.award || '').trim();
+  const yearMatch = rawAward.match(/\b(20\d{2})\b/);
+  const date = yearMatch ? yearMatch[1] : undefined;
+
+  const parts = rawAward
+    .split(/\s*(?:—|–|@|\||:| - )\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const clampText = (text: string, max: number) =>
+    text.length > max ? `${text.slice(0, max - 1).trim()}…` : text;
+
+  if (parts.length >= 2) {
+    const rank = parts[0];
+    const eventName = parts.slice(1).join(' ').replace(/\b20\d{2}\b/, '').trim() || parts[1];
+    return {
+      title: clampText(rank.toUpperCase(), 18),
+      subtitle: clampText(eventName.toUpperCase(), 22),
+      recipient: clampText((project.awardLabel || rank).toUpperCase(), 12),
+      date,
+    };
+  }
+
+  const label = (project.awardLabel || '').trim();
+  const titleText = label && label.toLowerCase() !== rawAward.toLowerCase()
+    ? label
+    : rawAward || 'WINNER';
+  const subtitleText = label && label.toLowerCase() !== rawAward.toLowerCase()
+    ? rawAward.replace(/\b20\d{2}\b/, '').trim()
+    : project.title;
+
+  return {
+    title: clampText(titleText.toUpperCase(), 18),
+    subtitle: clampText(subtitleText.toUpperCase(), 22),
+    recipient: clampText((label || 'WINNER').toUpperCase(), 12),
+    date,
+  };
+}
 
 /**
  * Distributes projects across CSS multi-columns so that portrait (3/4, 4/5)
@@ -247,21 +291,20 @@ export function Works({ playClick, playType }: WorksProps) {
                   
                   {/* Default Subtle Vignette overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-60 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
+
+                  {/* Customized Hackathon Stamp (Top-Right Corner) */}
+                  {project.award && (
+                    <div className="absolute top-3 right-3 z-10 pointer-events-none rotate-12 group-hover:opacity-0 group-hover:scale-90 transition-all duration-300">
+                      <HackathonStamp {...getHackathonStampProps(project)} />
+                    </div>
+                  )}
                   
                   {/* Title indicator overlay (visible before hover) */}
                   <div className="absolute bottom-4 left-5 flex items-center justify-between right-5 group-hover:opacity-0 transition-opacity duration-300 pointer-events-none">
                     <div className="pr-2">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-mono text-[10px] uppercase text-zinc-300 tracking-wider">
-                          {project.category}
-                        </p>
-                        {project.award && (
-                          <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35 font-medium tracking-wide">
-                            <Trophy size={9} />
-                            <span>{project.awardLabel || project.award}</span>
-                          </span>
-                        )}
-                      </div>
+                      <p className="font-mono text-[10px] uppercase text-zinc-300 tracking-wider">
+                        {project.category}
+                      </p>
                       <h3 className="font-sans font-semibold text-white text-base mt-0.5">
                         {project.title}
                       </h3>
