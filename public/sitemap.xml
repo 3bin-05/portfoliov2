@@ -5,7 +5,7 @@
 >
   <url>
     <loc>https://www.ebinreji.online/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,8 +17,14 @@
     <image:image>
       <image:loc>https://www.ebinreji.online/ebinreji.webp</image:loc>
       <image:title>Ebin — Portrait</image:title>
-      <image:caption>Portrait of Ebin Reji, 4x Hackathon Winner from Kerala, India</image:caption>
+      <image:caption>Portrait of Ebin Reji, Software Developer &amp; 4x Hackathon Winner from Kerala, India</image:caption>
       <image:geo_location>Kerala, India</image:geo_location>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.ebinreji.online/about</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

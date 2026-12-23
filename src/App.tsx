@@ -48,15 +48,29 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (currentPath === '/about') {
-      document.title = 'About | Ebin Reji — Software Developer';
+    const isAbout = currentPath === '/about';
+    const canonicalHref = isAbout
+      ? 'https://www.ebinreji.online/about'
+      : 'https://www.ebinreji.online/';
+    const pageDesc = isAbout
+      ? 'Learn more about Ebin Reji — B.Tech CSE undergraduate at Sree Buddha College of Engineering, Kerala, software developer, four-time hackathon winner, and community builder.'
+      : 'Ebin Reji is a Computer Science undergraduate and software developer from Kerala, exploring full-stack development, UI/UX, applied AI and meaningful digital products.';
+
+    document.title = isAbout
+      ? 'About | Ebin Reji — Software Developer'
+      : 'Ebin Reji | Software Developer — Kerala, India';
+
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalHref);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalHref);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', pageDesc);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', pageDesc);
+
+    if (isAbout) {
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
       } else {
         window.scrollTo(0, 0);
       }
-    } else {
-      document.title = 'Ebin Reji | Software Developer — Kerala, India';
     }
   }, [currentPath]);
 

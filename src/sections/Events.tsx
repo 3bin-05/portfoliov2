@@ -1,12 +1,13 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { Lanyard } from '../components/Lanyard';
 import {
   experienceOrganizations,
   getRolesForFilter,
   formatExperienceDuration,
   type ExperienceFilter,
 } from '@/data/experiences';
+
+const Lanyard = lazy(() => import('../components/Lanyard').then((mod) => ({ default: mod.Lanyard })));
 
 interface EventsProps {
   playClick: () => void;
@@ -282,32 +283,34 @@ export function Events({ playClick, playType, isDark }: EventsProps) {
           <div className="hidden lg:flex lg:col-span-5 xl:col-span-4 items-center justify-center relative w-full">
             <div className="w-full h-[700px] xl:h-[720px] -mt-16 relative flex items-center justify-center select-none overflow-visible pointer-events-auto">
               {isDesktop && (
-                <Lanyard
-                  frontImage={effectiveOrg.badgeFront}
-                  backImage={effectiveOrg.badgeBack || '/badges/badge-back.webp'}
-                  strapImage={
-                    isDarkMode
-                      ? (effectiveOrg.strapImageOffwhite || '/badges/lanyard-strap-offwhite.webp?v=10')
-                      : (effectiveOrg.strapImageDark || '/badges/lanyard-strap.webp?v=10')
-                  }
-                  strapColor={isDarkMode ? '#f3f1ec' : '#111215'}
-                  cardColor="#fdfdfe"
-                  finish="matte"
-                  orientation="portrait"
-                  cornerRadius={0.28}
-                  size={0.55}
-                  anchor="center"
-                  strapLength={0.65}
-                  strapWidth={0.65}
-                  metal={isDarkMode ? 'gold' : 'silver'}
-                  gravity={0.9}
-                  damping={0.55}
-                  elasticity={0.45}
-                  breeze={0.22}
-                  interactive={true}
-                  intro={true}
-                  className="w-full h-full overflow-visible"
-                />
+                <Suspense fallback={null}>
+                  <Lanyard
+                    frontImage={effectiveOrg.badgeFront}
+                    backImage={effectiveOrg.badgeBack || '/badges/badge-back.webp'}
+                    strapImage={
+                      isDarkMode
+                        ? (effectiveOrg.strapImageOffwhite || '/badges/lanyard-strap-offwhite.webp?v=10')
+                        : (effectiveOrg.strapImageDark || '/badges/lanyard-strap.webp?v=10')
+                    }
+                    strapColor={isDarkMode ? '#f3f1ec' : '#111215'}
+                    cardColor="#fdfdfe"
+                    finish="matte"
+                    orientation="portrait"
+                    cornerRadius={0.28}
+                    size={0.55}
+                    anchor="center"
+                    strapLength={0.65}
+                    strapWidth={0.65}
+                    metal={isDarkMode ? 'gold' : 'silver'}
+                    gravity={0.9}
+                    damping={0.55}
+                    elasticity={0.45}
+                    breeze={0.22}
+                    interactive={true}
+                    intro={true}
+                    className="w-full h-full overflow-visible"
+                  />
+                </Suspense>
               )}
             </div>
           </div>

@@ -1,13 +1,15 @@
 /* TEAM */
 Name: Ebin (Ebin Reji)
 Role: Software Developer (Software Development · UI/UX · Applied AI)
+Education: B.Tech CSE (2023–2027), Sree Buddha College of Engineering, Kerala
 Location: Kerala, India
 LinkedIn: https://www.linkedin.com/in/ebin-reji/
 GitHub: https://github.com/3bin-05
 Portfolio: https://www.ebinreji.online/
+About: https://www.ebinreji.online/about
 
 /* SITE */
-Last update: 2026-11-21
+Last update: 2026-12-23
 Language: English
 Doctype: HTML5
 IDE: VS Code

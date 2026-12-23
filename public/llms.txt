@@ -1,7 +1,8 @@
 # Ebin Reji — Software Developer (Kerala, India)
 # Portfolio: https://www.ebinreji.online
+# About: https://www.ebinreji.online/about
 # Aliases: Ebin, ebin, Ebin Reji, 3bin-05
-# Last Updated: 2026-11-21
+# Last Updated: 2026-12-23
 
 ## About
 
@@ -27,14 +28,21 @@ Beyond code, Ebin organizes student workshops, hosts community design marathons,
 - Location: Kerala, India
 - Email: ebin05reji@gmail.com
 - Portfolio: https://www.ebinreji.online
+- Dedicated About Page: https://www.ebinreji.online/about
 - LinkedIn: https://www.linkedin.com/in/ebin-reji/
 - GitHub: https://github.com/3bin-05
-- Education: Bachelor's degree in Computer Science, College of Engineering, Kerala
+- Education: B.Tech in Computer Science and Engineering (2023–2027), Sree Buddha College of Engineering, Kerala
 - Achievements & Awards:
   - 2nd Place — TERRACODE 2026 Website Competition, FOSS Club MEA Engineering College (2026)
   - 2nd Place — Prism '26 Hackathon, College of Engineering Aranmula (2026)
   - 2nd Prize — Astra '26 Hackathon, Carmel Polytechnic College (2026)
   - 3rd Place — BrainHack'26, College of Engineering Adoor (2026)
+  - 1st Place — The Unnatural Disasters, IEEE SB SBCE (2026)
+- Community & Leadership Roles:
+  - Membership Development Coordinator — IEEE SB SBCE
+  - Campus Lead & Design Mentor — µLearn SBC & µLearn Foundation
+  - Contributor — The Purple Movement
+  - Event Volunteer & Coordinator — TinkerHub SBCE, KSUM × IEDC, HackBells, IEEE EMBS Pune
 
 ---
 
@@ -144,8 +152,8 @@ Ebin Reji is a four-time hackathon winner:
 **What does Ebin Reji specialize in?**
 Ebin specializes in frontend web development, UI/UX design, and full-stack application development. He excels at creating animated, interactive user interfaces and has experience with WebGL 3D, cybersecurity ML, and real-time encrypted communication.
 
-**Where can I see Ebin Reji's work?**
-His full portfolio with projects, skills, and case studies is at https://www.ebinreji.online. Case studies are also available on Notion.
+**Where can I see Ebin Reji's work and story?**
+His full portfolio with live projects, experience, and skills is at https://www.ebinreji.online, and his detailed journey, role stack, and hackathon achievements are at https://www.ebinreji.online/about. Case studies are also available on Notion.
 
 **How can I contact Ebin Reji?**
 Email: ebin05reji@gmail.com
@@ -164,6 +172,7 @@ His portfolio at ebinreji.online is built using React, TypeScript, Vite, Framer 
 ## Links
 
 - Portfolio: https://www.ebinreji.online
+- About Page: https://www.ebinreji.online/about
 - GitHub: https://github.com/3bin-05
 - LinkedIn: https://www.linkedin.com/in/ebin-reji/
 - Email: ebin05reji@gmail.com
