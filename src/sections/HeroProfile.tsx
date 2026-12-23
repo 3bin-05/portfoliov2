@@ -190,12 +190,12 @@ export function HeroProfile({
               variants={badgeFade} 
               className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-[var(--hero-cream-border)] bg-[var(--hero-cream-badge-bg)] backdrop-blur-xs mb-2.5 sm:mb-4 transition-colors duration-300"
             >
-              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[var(--hero-cream)] transition-colors duration-300" />
-              <span className="text-[10px] sm:text-xs font-sans tracking-wide text-[var(--hero-cream)] transition-colors duration-300">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[var(--hero-cream)] shrink-0 transition-colors duration-300" />
+              <span className="text-[10px] sm:text-xs font-sans tracking-wide text-[var(--hero-cream)] whitespace-nowrap transition-colors duration-300">
                 Open to opportunities
               </span>
-              <span className="text-[var(--hero-cream-muted)] text-[10px] sm:text-xs mx-0.5 sm:mx-1">|</span>
-              <span className="text-[10px] sm:text-xs font-sans tracking-wide text-[var(--hero-cream-muted)] transition-colors duration-300">
+              <span className="hidden sm:inline text-[var(--hero-cream-muted)] text-[10px] sm:text-xs mx-0.5 sm:mx-1">|</span>
+              <span className="hidden sm:inline text-[10px] sm:text-xs font-sans tracking-wide text-[var(--hero-cream-muted)] transition-colors duration-300">
                 Software Development · UI/UX · Applied AI
               </span>
             </m.div>
