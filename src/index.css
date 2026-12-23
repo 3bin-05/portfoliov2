@@ -109,10 +109,10 @@
     --hero-btn-secondary-text: #181817;
     --hero-divider: #DEDAD2;
 
-    --commit-level-1: #F2F0EB;
-    --commit-level-2: #DEDAD2;
-    --commit-level-3: #B59E85;
-    --commit-level-4: #806147;
+    --commit-level-1: #787772;
+    --commit-level-2: #575652;
+    --commit-level-3: #383735;
+    --commit-level-4: #181817;
   }
 }
 
@@ -148,11 +148,11 @@
   --hero-btn-secondary-text: #181817;
   --hero-divider: #DEDAD2;
 
-  /* Commits grid theme colors (Warm editorial in light mode) */
-  --commit-level-1: #F2F0EB;
-  --commit-level-2: #DEDAD2;
-  --commit-level-3: #B59E85;
-  --commit-level-4: #806147;
+  /* Commits grid theme colors (Grey scale in light mode) */
+  --commit-level-1: #787772;
+  --commit-level-2: #575652;
+  --commit-level-3: #383735;
+  --commit-level-4: #181817;
 }
 
 html, body {
