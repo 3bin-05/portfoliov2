@@ -1,6 +1,6 @@
 /* TEAM */
 Name: Ebin (Ebin Reji)
-Role: Software Developer & UI/UX Designer
+Role: Software Developer (Software Development · UI/UX · Applied AI)
 Location: Kerala, India
 LinkedIn: https://www.linkedin.com/in/ebin-reji/
 GitHub: https://github.com/3bin-05

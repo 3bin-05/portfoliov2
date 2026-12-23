@@ -1,6 +1,6 @@
 import React, { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { gsap } from 'gsap';
-import { Sun, Moon } from 'lucide-react';
+import { ThemeToggle } from './ui/theme-toggle';
 import './StaggeredMenu.css';
 
 export interface StaggeredMenuItem {
@@ -34,6 +34,7 @@ export interface StaggeredMenuProps {
   onMenuClose?: () => void;
   isDark?: boolean;
   onThemeToggle?: () => void;
+  onLogoClick?: () => void;
 }
 
 export const StaggeredMenu = ({
@@ -53,7 +54,8 @@ export const StaggeredMenu = ({
   onMenuOpen,
   onMenuClose,
   isDark = true,
-  onThemeToggle
+  onThemeToggle,
+  onLogoClick
 }: StaggeredMenuProps) => {
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
@@ -406,30 +408,27 @@ export const StaggeredMenu = ({
       <header className="staggered-menu-header" aria-label="Main navigation header">
         <div className="sm-logo" aria-label="Logo">
           <a 
-            href="#"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (onLogoClick) {
+                onLogoClick();
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
             }}
             className="font-serif text-lg font-medium tracking-tight text-[var(--color-accent)] hover:opacity-85 transition-all cursor-pointer"
           >
-            Ebin Reji<span className="font-sans text-xs text-neutral-500 font-bold ml-1">.</span>
+            Ebin Reji<span className="font-sans text-xs text-[var(--text-muted)] font-bold ml-1">.</span>
           </a>
         </div>
-        <div className="flex items-center gap-4 pointer-events-auto">
+        <div className="flex items-center gap-3 pointer-events-auto">
           {/* Light/Dark Toggle */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onThemeToggle?.();
-            }}
-            className="p-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--color-accent)] transition-all cursor-pointer flex items-center justify-center z-10 no-gold-hover"
-            title="Toggle theme"
-            type="button"
-            aria-label="Toggle Theme"
-          >
-            {isDark ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
+          <ThemeToggle
+            isDark={isDark}
+            onToggle={onThemeToggle}
+            className="z-10"
+          />
           
           <button
             ref={toggleBtnRef}

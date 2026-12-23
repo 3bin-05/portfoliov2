@@ -9,17 +9,33 @@ interface FooterProps {
   playType: () => void;
   onContactClick?: () => void;
   onCopyrightClick?: () => void;
+  onNavigateHome?: (hash?: string) => void;
+  activePath?: string;
 }
 
-export function Footer({ playClick, playType, onContactClick, onCopyrightClick }: FooterProps) {
+export function Footer({ playClick, playType, onContactClick, onCopyrightClick, onNavigateHome, activePath = '/' }: FooterProps) {
   const scrollToTop = () => {
     playClick();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleIndexClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    playClick();
+    if (activePath !== '/' && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(hash);
+    }
+  };
+
   return (
-    <footer className="w-full pt-4 pb-8 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-6">
+    <footer className={`w-full ${activePath === '/about' ? 'pt-12' : 'pt-4'} pb-8 px-6 md:px-12 xl:px-16 bg-[var(--bg-hero)] relative z-10 text-[var(--text-secondary)] overflow-hidden`}>
+      {activePath === '/about' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[var(--bg-primary)] to-transparent"
+        />
+      )}
+      <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-6 relative z-10">
         
         {/* Top 3-Column Grid: PROFILE | INDEX | CONNECT */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14">
@@ -47,7 +63,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
             </div>
 
             <p className="font-mono text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm mt-5 mb-0">
-              Computer Science Student • UI/UX • Web Development
+              Computer Science Undergraduate · Software Development · UI/UX · Applied AI
             </p>
           </div>
 
@@ -75,7 +91,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
               <li>
                 <a 
                   href="#works" 
-                  onClick={playClick}
+                  onClick={(e) => handleIndexClick(e, '#works')}
                   onMouseEnter={playType} 
                   className="text-[var(--text-secondary)] hover:text-[var(--color-accent)] transition-colors inline-block"
                 >
@@ -85,7 +101,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
               <li>
                 <a 
                   href="#about" 
-                  onClick={playClick}
+                  onClick={(e) => handleIndexClick(e, '#about')}
                   onMouseEnter={playType} 
                   className="text-[var(--text-secondary)] hover:text-[var(--color-accent)] transition-colors inline-block"
                 >
@@ -95,7 +111,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
               <li>
                 <a 
                   href="#events" 
-                  onClick={playClick}
+                  onClick={(e) => handleIndexClick(e, '#events')}
                   onMouseEnter={playType} 
                   className="text-[var(--text-secondary)] hover:text-[var(--color-accent)] transition-colors inline-block"
                 >
@@ -105,7 +121,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
               <li>
                 <a 
                   href="#contact" 
-                  onClick={playClick}
+                  onClick={(e) => handleIndexClick(e, '#contact')}
                   onMouseEnter={playType} 
                   className="text-[var(--text-secondary)] hover:text-[var(--color-accent)] transition-colors inline-block"
                 >
@@ -220,7 +236,7 @@ export function Footer({ playClick, playType, onContactClick, onCopyrightClick }
             <button
               onClick={scrollToTop}
               onMouseEnter={playType}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)]/90 backdrop-blur-xs text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] text-xs font-mono transition-all cursor-pointer group shadow-sm shrink-0"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)]/90 backdrop-blur-xs text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] text-xs font-mono transition-all cursor-pointer group shadow-[var(--shadow-sm)] shrink-0"
             >
               <span>Back to Top</span>
               <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />

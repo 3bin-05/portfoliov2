@@ -141,9 +141,9 @@ export function HeroProfile({
         itemType="https://schema.org/Person"
       >
         <span itemProp="name">Ebin</span> (<span itemProp="alternateName">Ebin Reji</span>){' '}
-        — <span itemProp="jobTitle">Software Developer &amp; UI/UX Designer</span>{' '}
+        — <span itemProp="jobTitle">Software Developer</span>{' '}
         Portfolio based in <span itemProp="addressLocality">Kerala, India</span>.{' '}
-        Four-time hackathon winner and Computer Science student building modern digital experiences with React, TypeScript, and clean code.
+        Computer Science undergraduate exploring software development, UI/UX, and applied AI.
       </h1>
 
       {/* Main Parallax Animated Wrapper (progressive fade, hidden after 3 full scrolls) */}
@@ -182,7 +182,7 @@ export function HeroProfile({
         {/* Hero Middle Content Area — Full Viewport Width, aligned to top on mobile to prevent overlapping portrait */}
         <div className="relative flex-1 w-full px-4 sm:px-6 md:px-8 flex flex-col justify-start md:justify-center pt-20 sm:pt-24 md:pt-0 md:my-auto z-20">
           
-          {/* Top Intro Section (Badge + "Hello, I'm — UI/UX DESIGNER AND DEV") */}
+          {/* Top Intro Section (Badge + "Hello, I'm — SOFTWARE DEVELOPER") */}
           <div className="relative z-30 mb-2 sm:mb-4">
             
             {/* Phase 2: Availability Badge */}
@@ -196,7 +196,7 @@ export function HeroProfile({
               </span>
               <span className="text-[var(--hero-cream-muted)] text-[10px] sm:text-xs mx-0.5 sm:mx-1">|</span>
               <span className="text-[10px] sm:text-xs font-sans tracking-wide text-[var(--hero-cream-muted)] transition-colors duration-300">
-                UI/UX • Frontend • Product
+                Software Development · UI/UX · Applied AI
               </span>
             </m.div>
 
@@ -207,7 +207,7 @@ export function HeroProfile({
               </span>
               <span className="inline-block w-6 sm:w-12 h-px bg-[var(--hero-cream-border)] align-middle transition-colors duration-300" />
               <span className="font-mono text-[9px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[var(--hero-cream-muted)] align-middle transition-colors duration-300">
-                UI/UX DESIGNER AND DEV
+                SOFTWARE DEVELOPER
               </span>
             </m.div>
 
@@ -229,8 +229,8 @@ export function HeroProfile({
             variants={contentFade} 
             className="relative z-30 flex flex-col justify-between gap-3 sm:gap-6 pt-1 sm:pt-4 lg:pt-6"
           >
-            <p className="font-sans text-xs sm:text-sm md:text-base text-[var(--hero-cream-muted)] leading-relaxed font-light transition-colors duration-300 max-w-[320px] sm:max-w-[440px] md:max-w-[480px]">
-              I create digital experiences that blend thoughtful design, clean code, and real-world impact.
+            <p className="font-sans text-xs sm:text-sm md:text-base text-[var(--hero-cream-muted)] leading-relaxed font-light transition-colors duration-300 max-w-[340px] sm:max-w-[460px] md:max-w-[510px]">
+              A curious mind who enjoys figuring out how things work, making them work better, and building things along the way.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 lg:gap-5 pt-1">
@@ -273,13 +273,14 @@ export function HeroProfile({
             <source srcSet="/ebinreji.avif" type="image/avif" />
             <img
               src="/ebinreji.webp"
-              alt="Ebin Reji — Software Developer & UI/UX Designer"
+              alt="Ebin Reji — Software Developer"
               width={1263}
               height={1246}
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              className="h-[45vh] sm:h-[58vh] md:h-[68vh] lg:h-[75vh] xl:h-[79vh] max-h-[760px] w-auto object-contain object-bottom filter drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] dark:drop-shadow-[0_20px_50px_rgba(0,0,0,0.6)] light:drop-shadow-none"
+              className="h-[45vh] sm:h-[58vh] md:h-[68vh] lg:h-[75vh] xl:h-[79vh] max-h-[760px] w-auto object-contain object-bottom"
+              style={{ filter: 'var(--hero-portrait-filter)' }}
             />
           </picture>
         </m.div>

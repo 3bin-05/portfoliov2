@@ -75,7 +75,7 @@ export function Contact({ playClick, playType, onContactClick }: ContactProps) {
                       onContactClick?.();
                     }}
                     onMouseEnter={playType}
-                    className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-mono tracking-wider uppercase font-semibold transition-all hover:opacity-90 active:scale-95 cursor-pointer shadow-md w-full sm:w-auto"
+                    className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] text-xs font-mono tracking-wider uppercase font-semibold transition-all hover:opacity-90 active:scale-95 cursor-pointer shadow-[var(--shadow-sm)] w-full sm:w-auto"
                   >
                     <Mail size={13} />
                     <span>Send Email</span>
@@ -89,7 +89,7 @@ export function Contact({ playClick, playType, onContactClick }: ContactProps) {
                     onMouseEnter={playType}
                     className="group flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] text-xs font-mono tracking-wider uppercase font-semibold transition-all active:scale-95 cursor-pointer w-full sm:w-auto"
                   >
-                    <LinkedinIcon size={13} className="text-sky-400 group-hover:text-[var(--color-accent)] transition-colors" />
+                    <LinkedinIcon size={13} className="text-[var(--text-secondary)] group-hover:text-[var(--color-accent)] transition-colors" />
                     <span>LinkedIn</span>
                   </a>
                   

@@ -48,7 +48,7 @@ export function NavBar({
 
   return (
     <div className={cn("relative z-50", className)}>
-      <div className="flex items-center gap-1 sm:gap-1.5 bg-[var(--hero-cream-badge-bg)] border border-[var(--hero-cream-border)] backdrop-blur-lg py-1 px-1.5 rounded-full shadow-lg transition-colors duration-300">
+      <div className="flex items-center gap-1 sm:gap-1.5 bg-[var(--hero-cream-badge-bg)] border border-[var(--hero-cream-border)] backdrop-blur-lg py-1 px-1.5 rounded-full shadow-[var(--shadow-md)] transition-colors duration-300">
         {items.map((item) => {
           const Icon = item.icon
           const isActive = activeTab.toLowerCase() === item.name.toLowerCase()

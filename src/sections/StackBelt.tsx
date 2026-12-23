@@ -68,7 +68,7 @@ export function StackBelt({ playType }: StackBeltProps) {
               <span
                 key={`r1-${item}-${idx}`}
                 onMouseEnter={playType}
-                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] hover:border-[var(--text-secondary)] text-xs md:text-sm font-mono text-[var(--text-primary)] transition-colors whitespace-nowrap"
+                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] hover:border-[var(--color-accent)]/50 text-xs md:text-sm font-mono text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors whitespace-nowrap"
               >
                 {item}
               </span>
@@ -87,7 +87,7 @@ export function StackBelt({ playType }: StackBeltProps) {
               <span
                 key={`r2-${item}-${idx}`}
                 onMouseEnter={playType}
-                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] hover:border-[var(--text-secondary)] text-xs md:text-sm font-mono text-[var(--text-primary)] transition-colors whitespace-nowrap"
+                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] hover:border-[var(--color-accent)]/50 text-xs md:text-sm font-mono text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors whitespace-nowrap"
               >
                 {item}
               </span>

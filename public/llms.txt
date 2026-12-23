@@ -1,11 +1,11 @@
-# Ebin (Ebin Reji) — Software Developer & UI/UX Designer
+# Ebin Reji — Software Developer (Kerala, India)
 # Portfolio: https://www.ebinreji.online
 # Aliases: Ebin, ebin, Ebin Reji, 3bin-05
 # Last Updated: 2026-11-21
 
 ## About
 
-Ebin (full name Ebin Reji) is a Software Developer and UI/UX Designer based in Kerala, India. He is a Computer Science student who specializes in building immersive, high-performance web experiences. He bridges technical engineering and human-centered aesthetic design using React, TypeScript, Next.js, Framer Motion, and Tailwind CSS.
+Ebin Reji is a Computer Science undergraduate and software developer from Kerala, exploring full-stack development, UI/UX, applied AI and meaningful digital products.
 
 He believes software shouldn't just be functional — it should feel alive. He achieves this through micro-interactions, animated design systems, and meticulous typographic hierarchies.
 
@@ -23,7 +23,7 @@ Beyond code, Ebin organizes student workshops, hosts community design marathons,
 
 - Full Name: Ebin Reji
 - GitHub Username: 3bin-05
-- Role: Software Developer & UI/UX Designer
+- Role: Software Developer (Software Development · UI/UX · Applied AI)
 - Location: Kerala, India
 - Email: ebin05reji@gmail.com
 - Portfolio: https://www.ebinreji.online
@@ -132,7 +132,7 @@ Beyond code, Ebin organizes student workshops, hosts community design marathons,
 ## Frequently Asked Questions
 
 **Who is Ebin Reji?**
-Ebin Reji is a Software Developer and UI/UX Designer from Kerala, India. He is a Computer Science student who builds immersive web experiences with React, TypeScript, Next.js, and Framer Motion. He is a four-time hackathon winner (2nd place at TERRACODE 2026 for SolarWise, 2nd place at Prism '26, 2nd prize at Astra '26, and 3rd place at BrainHack'26).
+Ebin Reji is a Computer Science undergraduate and software developer from Kerala, exploring full-stack development, UI/UX, and applied AI through projects like TalentPilot AI, SolarWise, CryptoChat, KIA 3D, and DarkNetra.
 
 **What hackathons or awards has Ebin Reji won?**
 Ebin Reji is a four-time hackathon winner:

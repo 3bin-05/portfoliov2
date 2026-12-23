@@ -215,7 +215,7 @@ export function Works({ playClick, playType }: WorksProps) {
                 <m.div
                   key={project.id}
                   variants={cardVariants}
-                  className="break-inside-avoid relative overflow-hidden rounded-[22px] bg-[var(--bg-card)] border border-[var(--border-color)] group p-5 sm:p-6 transition-all duration-500 hover:border-[var(--color-accent)]/30 [will-change:transform]"
+                  className="break-inside-avoid relative overflow-hidden rounded-[22px] bg-[var(--bg-card)] border border-[var(--border-color)] group p-5 sm:p-6 transition-all duration-500 hover:border-[var(--color-accent)]/40 shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] [will-change:transform]"
                   style={{
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
@@ -253,7 +253,7 @@ export function Works({ playClick, playType }: WorksProps) {
               <m.div
                 key={project.id}
                 variants={cardVariants}
-                className="break-inside-avoid relative overflow-hidden rounded-[22px] bg-[var(--bg-card)] border border-[var(--border-color)] group transition-colors duration-500 hover:border-[var(--text-secondary)]/30 [will-change:transform]"
+                className="break-inside-avoid relative overflow-hidden rounded-[22px] bg-[var(--bg-card)] border border-[var(--border-color)] group transition-all duration-500 hover:border-[var(--color-accent)]/40 shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] [will-change:transform]"
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',

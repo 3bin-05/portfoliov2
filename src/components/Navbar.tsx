@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Sun, Moon, User, Briefcase, GraduationCap, Award, Camera, Mail } from 'lucide-react';
 import { NavBar as TubelightNavBar, type NavItem } from './ui/tubelight-navbar';
+import { ThemeToggle } from './ui/theme-toggle';
 
 interface NavbarProps {
   playClick: () => void;
@@ -10,6 +11,8 @@ interface NavbarProps {
   toggleTheme: () => void;
   isHero?: boolean;
   className?: string;
+  activePath?: string;
+  onNavigateHome?: (hash?: string) => void;
 }
 
 export function Navbar({ 
@@ -19,6 +22,8 @@ export function Navbar({
   toggleTheme,
   isHero = false,
   className = '',
+  activePath = '/',
+  onNavigateHome,
 }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
@@ -69,6 +74,11 @@ export function Navbar({
     e.preventDefault();
     playClick();
     setIsOpen(false);
+    setIsOpen(false);
+    if (activePath !== '/' && onNavigateHome) {
+      onNavigateHome(href);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -141,7 +151,7 @@ export function Navbar({
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="absolute top-full left-0 w-full bg-[var(--hero-bg)] border-b border-[var(--hero-cream-border)] md:hidden overflow-hidden z-50 shadow-xl"
+              className="absolute top-full left-0 w-full bg-[var(--hero-bg)] border-b border-[var(--hero-cream-border)] md:hidden overflow-hidden z-50 shadow-[var(--shadow-lg)]"
             >
               <div className="px-6 py-6 flex flex-col gap-4">
                 {navLinks.map((link, index) => {
@@ -171,20 +181,16 @@ export function Navbar({
                 {/* Mobile Controls Section with Theme Toggle */}
                 <div className="flex items-center justify-between mt-2 pt-3 border-t border-[var(--hero-cream-border)]">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--hero-cream-muted)]">
-                    Theme:
+                    Theme
                   </span>
-                  <button
-                    onClick={() => {
+                  <ThemeToggle
+                    isDark={isDark}
+                    onToggle={() => {
                       playClick();
                       toggleTheme();
                     }}
                     onMouseEnter={playType}
-                    className="px-3 py-1.5 rounded-full border border-[var(--hero-cream-border)] text-[var(--hero-cream)] hover:bg-[var(--hero-cream)]/10 text-xs font-mono transition-colors flex items-center gap-2 cursor-pointer no-gold-hover"
-                    aria-label="Toggle Theme"
-                  >
-                    {isDark ? <Sun size={14} /> : <Moon size={14} />}
-                    <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
-                  </button>
+                  />
                 </div>
               </div>
             </m.div>
@@ -199,36 +205,52 @@ export function Navbar({
   // ========================================================
   return (
     <nav className={`hidden md:block sticky top-0 w-full h-16 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/85 backdrop-blur-md z-50 transition-all duration-300 ${className}`}>
-      <div className="max-w-7xl mx-auto h-full px-6 md:px-12 xl:px-16 flex items-center justify-between">
+      <div className={`${activePath === '/about' ? 'w-full' : 'max-w-7xl mx-auto'} h-full px-6 md:px-12 xl:px-16 flex items-center justify-between`}>
         
         {/* Brand / Logo */}
         <a 
-          href="#"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             playClick();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (activePath !== '/' && onNavigateHome) {
+              onNavigateHome();
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           }}
           onMouseEnter={playType}
           className="font-serif text-lg font-medium tracking-tight text-[var(--color-accent)] hover:opacity-85 transition-all cursor-pointer"
         >
-          Ebin Reji<span className="font-sans text-xs text-neutral-500 font-bold ml-1">.</span>
+          Ebin Reji<span className="font-sans text-xs text-[var(--text-muted)] font-bold ml-1">.</span>
         </a>
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-8 font-mono text-xs tracking-wider">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => handleScroll(e, link.href)}
-              onMouseEnter={playType}
-              className="text-[var(--text-secondary)] hover:text-[var(--color-accent)] transition-colors relative py-1 group cursor-pointer"
-            >
-              {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isAboutActive = activePath === '/about' && link.name === 'About';
+            return (
+              <a
+                key={link.name}
+                href={activePath !== '/' ? `/${link.href}` : link.href}
+                onClick={(e) => handleScroll(e, link.href)}
+                onMouseEnter={playType}
+                aria-current={isAboutActive ? 'page' : undefined}
+                className={`transition-colors relative py-1 group cursor-pointer ${
+                  isAboutActive
+                    ? 'text-[var(--color-accent)] font-medium'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--color-accent)]'
+                }`}
+              >
+                {link.name}
+                <span
+                  className={`absolute bottom-0 left-0 h-0.5 bg-[var(--color-accent)] transition-all duration-300 ${
+                    isAboutActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         {/* Desktop Socials & Controls — Original theme button preserved */}
@@ -251,7 +273,7 @@ export function Navbar({
         <button
           onClick={handleToggle}
           onMouseEnter={playType}
-          className="md:hidden p-2 rounded-md text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--bg-elevated)] transition-all cursor-pointer"
+          className="md:hidden p-2 rounded-md text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--bg-hover)] transition-all cursor-pointer"
           aria-label="Toggle Menu"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -287,19 +309,16 @@ export function Navbar({
               ))}
 
               {/* Mobile Controls Section */}
-              <div className="flex items-center gap-4 mt-2 pt-4 border-t border-[var(--border-color)]/30">
-                <span className="font-mono text-[10px] uppercase text-zinc-500 mr-2">Controls:</span>
-                <button
-                  onClick={() => {
+              <div className="flex items-center justify-between mt-2 pt-4 border-t border-[var(--border-color)]/30">
+                <span className="font-mono text-[10px] uppercase text-[var(--text-secondary)]">Theme</span>
+                <ThemeToggle
+                  isDark={isDark}
+                  onToggle={() => {
                     playClick();
                     toggleTheme();
                   }}
                   onMouseEnter={playType}
-                  className="p-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all flex items-center justify-center cursor-pointer no-gold-hover"
-                  aria-label="Toggle Theme"
-                >
-                  {isDark ? <Sun size={16} /> : <Moon size={16} />}
-                </button>
+                />
               </div>
 
             </div>

@@ -23,19 +23,83 @@ const Events = lazy(() => import('./sections/Events').then(mod => ({ default: mo
 const Contact = lazy(() => import('./sections/Contact').then(mod => ({ default: mod.Contact })));
 const MomentsAndMakes = lazy(() => import('./sections/MomentsAndMakes').then(mod => ({ default: mod.MomentsAndMakes })));
 const Footer = lazy(() => import('./sections/Footer').then(mod => ({ default: mod.Footer })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then(mod => ({ default: mod.AboutPage })));
 
+function normalizePath(pathname: string): string {
+  const cleaned = pathname.replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
 
 function App() {
   const { toggleTheme, isDark } = useTheme();
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isCopyrightOpen, setIsCopyrightOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [currentPath, setCurrentPath] = useState<string>(() => normalizePath(window.location.pathname));
   const { playClick, playType } = useSound(isLoaded);
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (currentPath === '/about') {
+      document.title = 'About | Ebin Reji — Software Developer';
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    } else {
+      document.title = 'Ebin Reji | Software Developer — Kerala, India';
+    }
+  }, [currentPath]);
+
+  const navigateTo = (path: string, hash?: string) => {
+    const targetPath = normalizePath(path);
+    const url = hash ? `${targetPath}${hash}` : targetPath;
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState({}, '', url);
+    }
+    setCurrentPath(targetPath);
+
+    if (targetPath === '/about') {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+
+    if (hash) {
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 120);
+    } else {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: false });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
 
   const handleMobileScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     playClick();
+    if (currentPath !== '/') {
+      navigateTo('/', href);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -116,79 +180,142 @@ function App() {
 
       {/* Mock Operating System Desktop Container */}
       <div className="w-full h-full flex flex-col">
-        {/* Sticky Hero on Desktop, Normal Continuous Flow on Mobile */}
-        <div className="relative md:sticky md:top-0 w-full h-auto md:h-screen z-0 md:overflow-hidden">
-          <HeroProfile
-            isDark={isDark}
-            toggleTheme={toggleTheme}
-            playClick={playClick}
-            playType={playType}
-            onContactClick={() => setIsContactOpen(true)}
-          />
-        </div>
+        {currentPath === '/' && (
+          /* Sticky Hero on Desktop, Normal Continuous Flow on Mobile */
+          <div className="relative md:sticky md:top-0 w-full h-auto md:h-screen z-0 md:overflow-hidden">
+            <HeroProfile
+              isDark={isDark}
+              toggleTheme={toggleTheme}
+              playClick={playClick}
+              playType={playType}
+              onContactClick={() => setIsContactOpen(true)}
+            />
+          </div>
+        )}
 
         {/* Portfolio Body and Browser Shell (scrolls over hero on desktop, continuous on mobile) */}
         <div className="relative z-10 w-full">
-          <BrowserShell playClick={playClick} playType={playType}>
-            <Navbar 
-              playClick={playClick} 
-              playType={playType} 
-              isDark={isDark}
-              toggleTheme={toggleTheme}
-            />
-            
-            <Suspense fallback={null}>
-              <StaggeredMenu
-                className="md:hidden"
-                isFixed={true}
-                position="right"
-                items={menuItems}
-                socialItems={socialItems}
-                displaySocials={false}
-                displayItemNumbering={true}
-                menuButtonColor="var(--text-primary)"
-                openMenuButtonColor="var(--text-primary)"
-                changeMenuColorOnOpen={false}
-                colors={['var(--bg-elevated)', 'var(--color-accent)']}
-                accentColor="var(--color-accent)"
+          {currentPath === '/about' ? (
+            <>
+              <Navbar
+                playClick={playClick}
+                playType={playType}
                 isDark={isDark}
-                onThemeToggle={toggleTheme}
+                toggleTheme={toggleTheme}
+                activePath={currentPath}
+                onNavigateHome={(hash) => navigateTo('/', hash)}
               />
-            </Suspense>
 
-            {/* Portfolio Body Sections */}
-            <div className="relative z-10 bg-[var(--bg-primary)] border-t border-[var(--border-color)]">
               <Suspense fallback={null}>
-                <About playClick={playClick} playType={playType} />
+                <StaggeredMenu
+                  className="md:hidden"
+                  isFixed={true}
+                  position="right"
+                  items={menuItems}
+                  socialItems={socialItems}
+                  displaySocials={false}
+                  displayItemNumbering={true}
+                  menuButtonColor="var(--text-primary)"
+                  openMenuButtonColor="var(--text-primary)"
+                  changeMenuColorOnOpen={false}
+                  colors={['var(--bg-elevated)', 'var(--color-accent)']}
+                  accentColor="var(--color-accent)"
+                  isDark={isDark}
+                  onThemeToggle={toggleTheme}
+                  onLogoClick={() => navigateTo('/')}
+                />
               </Suspense>
-              <Suspense fallback={null}>
-                <StackBelt playType={playType} />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Stats playClick={playClick} playType={playType} />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Works playClick={playClick} playType={playType} />
-              </Suspense>
-              <Suspense fallback={null}>
-                <LearningArchive playClick={playClick} playType={playType} />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Events playClick={playClick} playType={playType} isDark={isDark} />
-              </Suspense>
-              <Suspense fallback={null}>
-                <MomentsAndMakes playClick={playClick} playType={playType} />
-              </Suspense>
-              <Suspense fallback={null}>
-                <Contact playClick={playClick} playType={playType} onContactClick={() => setIsContactOpen(true)} />
-              </Suspense>
-            </div>
 
-          </BrowserShell>
+              <div className="relative z-10 bg-[var(--bg-primary)]">
+                <Suspense fallback={
+                  <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)]">
+                    <span className="font-mono text-xs text-[var(--text-secondary)] animate-pulse">Loading story...</span>
+                  </div>
+                }>
+                  <AboutPage
+                    playClick={playClick}
+                    playType={playType}
+                    onNavigateHome={(hash) => navigateTo('/', hash)}
+                    onContactClick={() => setIsContactOpen(true)}
+                  />
+                </Suspense>
+              </div>
+            </>
+          ) : (
+            <BrowserShell playClick={playClick} playType={playType}>
+              <Navbar 
+                playClick={playClick} 
+                playType={playType} 
+                isDark={isDark}
+                toggleTheme={toggleTheme}
+                activePath={currentPath}
+                onNavigateHome={(hash) => navigateTo('/', hash)}
+              />
+              
+              <Suspense fallback={null}>
+                <StaggeredMenu
+                  className="md:hidden"
+                  isFixed={true}
+                  position="right"
+                  items={menuItems}
+                  socialItems={socialItems}
+                  displaySocials={false}
+                  displayItemNumbering={true}
+                  menuButtonColor="var(--text-primary)"
+                  openMenuButtonColor="var(--text-primary)"
+                  changeMenuColorOnOpen={false}
+                  colors={['var(--bg-elevated)', 'var(--color-accent)']}
+                  accentColor="var(--color-accent)"
+                  isDark={isDark}
+                  onThemeToggle={toggleTheme}
+                  onLogoClick={() => navigateTo('/')}
+                />
+              </Suspense>
+
+              {/* Portfolio Body Sections */}
+              <div className="relative z-10 bg-[var(--bg-primary)] border-t border-[var(--border-color)]">
+                <Suspense fallback={null}>
+                  <About
+                    playClick={playClick}
+                    playType={playType}
+                    onMoreAboutClick={() => navigateTo('/about')}
+                  />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <StackBelt playType={playType} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <Stats playClick={playClick} playType={playType} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <Works playClick={playClick} playType={playType} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <LearningArchive playClick={playClick} playType={playType} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <Events playClick={playClick} playType={playType} isDark={isDark} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <MomentsAndMakes playClick={playClick} playType={playType} />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <Contact playClick={playClick} playType={playType} onContactClick={() => setIsContactOpen(true)} />
+                </Suspense>
+              </div>
+            </BrowserShell>
+          )}
 
           {/* Footer outside BrowserShell */}
           <Suspense fallback={null}>
-            <Footer playClick={playClick} playType={playType} onContactClick={() => setIsContactOpen(true)} onCopyrightClick={() => setIsCopyrightOpen(true)} />
+            <Footer
+              playClick={playClick}
+              playType={playType}
+              onContactClick={() => setIsContactOpen(true)}
+              onCopyrightClick={() => setIsCopyrightOpen(true)}
+              activePath={currentPath}
+              onNavigateHome={(hash) => navigateTo('/', hash)}
+            />
           </Suspense>
         </div>
       </div>

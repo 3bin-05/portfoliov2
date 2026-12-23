@@ -247,7 +247,7 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
                   
                   {/* Clipped Card Body */}
                   <div 
-                    className="w-full h-full relative rounded-none bg-[var(--bg-card)]/40 border border-[var(--border-color)] group-hover:border-[var(--color-accent)]/30 p-6 flex flex-col justify-between opacity-50 transition-colors duration-500 z-10"
+                    className="w-full h-full relative rounded-none bg-[var(--bg-card)] border border-[var(--border-color)] group-hover:border-[var(--color-accent)]/30 p-6 flex flex-col justify-between opacity-75 shadow-[var(--shadow-sm)] transition-colors duration-500 z-10"
                     style={{ 
                       clipPath: currentClipPath,
                       background: 'radial-gradient(circle at 50% 30%, rgba(220, 207, 179, 0.015), transparent 70%), var(--bg-card)'
@@ -257,10 +257,10 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
 
                     {/* Top Header */}
                     <div className="flex items-center justify-between z-10">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-secondary)]/50">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
                         SECURE NOTE
                       </span>
-                      <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-950/20 border border-red-900/30 text-red-400 font-mono text-[8px] uppercase tracking-wider">
+                      <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-600 font-mono text-[8px] uppercase tracking-wider">
                         <Lock size={8} />
                         <span>Closed</span>
                       </div>
@@ -273,19 +273,19 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
 
                     {/* Content Info */}
                     <div className="z-10 text-center">
-                      <h3 className="font-serif text-lg font-light text-[var(--text-secondary)] m-0">
+                      <h3 className="font-serif text-lg font-light text-[var(--text-primary)] m-0">
                         {card.title}
                       </h3>
-                      <p className="font-mono text-[9px] uppercase text-[var(--text-secondary)]/50 tracking-wider mt-0.5 mb-1.5">
+                      <p className="font-mono text-[9px] uppercase text-[var(--text-muted)] tracking-wider mt-0.5 mb-1.5">
                         {card.subtitle}
                       </p>
-                      <p className="text-[11px] text-[var(--text-secondary)]/60 leading-relaxed font-sans max-w-[90%] mx-auto m-0">
+                      <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed font-sans max-w-[90%] mx-auto m-0">
                         {card.description}
                       </p>
                     </div>
 
                     {/* Card Status Indicator */}
-                    <div className="mt-4 pt-3 border-t border-[var(--border-color)]/30 text-center font-mono text-[9px] text-[var(--text-secondary)]/40 uppercase tracking-widest">
+                    <div className="mt-4 pt-3 border-t border-[var(--border-color)] text-center font-mono text-[9px] text-[var(--text-muted)] uppercase tracking-widest">
                       {card.status}
                     </div>
                   </div>
@@ -307,7 +307,7 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
                   
                   {/* Clipped Card Body */}
                   <div
-                    className="w-full h-full relative rounded-none bg-[var(--bg-card)] border border-[var(--border-color)] p-6 flex flex-col justify-between hover:shadow-[0_0_30px_rgba(220,207,179,0.08),_0_15px_30px_rgba(0,0,0,0.3)] hover:border-[var(--color-accent)]/30 transition-all duration-500 z-10"
+                    className="w-full h-full relative rounded-none bg-[var(--bg-card)] border border-[var(--border-color)] p-6 flex flex-col justify-between shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-lg)] hover:border-[var(--color-accent)]/40 transition-all duration-500 z-10"
                     style={{ 
                       clipPath: currentClipPath,
                       background: 'radial-gradient(circle at 50% 30%, rgba(220, 207, 179, 0.02), transparent 70%), var(--bg-card)'
@@ -317,7 +317,7 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
 
                     {/* Top Header */}
                     <div className="flex items-center justify-between z-10">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-secondary)]/50">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
                         DRAFT
                       </span>
                       <span className="flex h-1.5 w-1.5 relative">
@@ -333,19 +333,19 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
 
                     {/* Content Info */}
                     <div className="z-10 text-center">
-                      <h3 className="font-serif text-lg font-light text-[var(--text-primary)]/80 group-hover:text-[var(--text-primary)] transition-colors duration-300 m-0">
+                      <h3 className="font-serif text-lg font-light text-[var(--text-primary)] transition-colors duration-300 m-0">
                         {card.title}
                       </h3>
-                      <p className="font-mono text-[9px] uppercase text-[var(--text-secondary)] tracking-wider mt-0.5 mb-1.5">
+                      <p className="font-mono text-[9px] uppercase text-[var(--text-muted)] tracking-wider mt-0.5 mb-1.5">
                         {card.subtitle}
                       </p>
-                      <p className="text-[11px] text-[var(--text-secondary)]/80 leading-relaxed font-sans max-w-[90%] mx-auto m-0">
+                      <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed font-sans max-w-[90%] mx-auto m-0">
                         {card.description}
                       </p>
                     </div>
 
                     {/* Card Status Indicator */}
-                    <div className="mt-4 pt-3 border-t border-[var(--border-color)]/30 text-center font-mono text-[9px] text-[var(--text-secondary)]/40 uppercase tracking-widest group-hover:text-[var(--text-secondary)]/60 transition-colors">
+                    <div className="mt-4 pt-3 border-t border-[var(--border-color)] text-center font-mono text-[9px] text-[var(--text-muted)] uppercase tracking-widest group-hover:text-[var(--text-secondary)] transition-colors">
                       {card.status}
                     </div>
                   </div>
@@ -372,7 +372,7 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
                 
                 {/* Clipped Card Body */}
                 <div 
-                  className="w-full h-full relative rounded-none bg-[var(--bg-card)] border border-[var(--border-color)] p-6 flex flex-col justify-between hover:shadow-[0_0_40px_rgba(220,207,179,0.15),_0_15px_30px_rgba(0,0,0,0.4)] hover:border-[var(--color-accent)]/40 transition-all duration-500 z-10"
+                  className="w-full h-full relative rounded-none bg-[var(--bg-card)] border border-[var(--border-color)] p-6 flex flex-col justify-between shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-lg)] hover:border-[var(--color-accent)]/40 transition-all duration-500 z-10"
                   style={{ 
                     clipPath: currentClipPath,
                     background: 'radial-gradient(circle at 50% 30%, rgba(220, 207, 179, 0.03), transparent 70%), var(--bg-card)'
@@ -382,13 +382,13 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
 
                   {/* Top Header */}
                   <div className="flex items-center justify-between z-10">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-secondary)]/50">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
                       CERTIFICATE
                     </span>
                     <span className={`font-mono text-[8px] uppercase tracking-widest px-2 py-0.5 rounded-full ${
                       card.id === 'nptel' 
-                        ? 'bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] font-medium'
-                        : 'bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] font-normal'
+                        ? 'bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent)] font-medium'
+                        : 'bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent)] font-normal'
                     }`}>
                       {card.status}
                     </span>
@@ -406,7 +406,7 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
                           height={80}
                           loading="lazy"
                           decoding="async"
-                          className="max-w-full max-h-full object-contain select-none pointer-events-none opacity-85 group-hover:opacity-100 transition-opacity duration-300 dark:brightness-105"
+                          className="max-w-full max-h-full object-contain select-none pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-300 dark:brightness-105"
                         />
                       </picture>
                     ) : (
@@ -416,19 +416,19 @@ export function LearningArchive({ playClick, playType }: LearningArchiveProps) {
 
                   {/* Content Info */}
                   <div className="z-10 text-center">
-                    <h3 className="font-serif text-lg font-light text-[var(--text-primary)]/80 group-hover:text-[var(--text-primary)] transition-colors duration-300 m-0">
+                    <h3 className="font-serif text-lg font-light text-[var(--text-primary)] transition-colors duration-300 m-0">
                       {card.title}
                     </h3>
-                    <p className="font-mono text-[9px] uppercase text-[var(--text-secondary)] tracking-wider mt-0.5 mb-1.5">
+                    <p className="font-mono text-[9px] uppercase text-[var(--text-muted)] tracking-wider mt-0.5 mb-1.5">
                       {card.subtitle}
                     </p>
-                    <p className="text-[11px] text-[var(--text-secondary)]/80 leading-relaxed font-sans max-w-[90%] mx-auto m-0">
+                    <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed font-sans max-w-[90%] mx-auto m-0">
                       {card.description}
                     </p>
                   </div>
 
                   {/* Card Status Indicator */}
-                  <div className="mt-4 pt-3 border-t border-[var(--border-color)]/30 text-center font-mono text-[9px] text-[var(--text-secondary)]/40 uppercase tracking-widest group-hover:text-[var(--color-accent)] transition-colors">
+                  <div className="mt-4 pt-3 border-t border-[var(--border-color)] text-center font-mono text-[9px] text-[var(--text-muted)] uppercase tracking-widest group-hover:text-[var(--color-accent)] transition-colors">
                     VERIFY ↗
                   </div>
                 </div>

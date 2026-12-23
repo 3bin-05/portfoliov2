@@ -190,7 +190,7 @@ export function Stats({ playClick, playType }: StatsProps) {
           {/* Right Column: Commits Grid & Stats Cards */}
           <div className="lg:col-span-7 w-full flex flex-col items-center gap-4">
             {/* Grid wrapped in card */}
-            <div className="w-full max-w-xl bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 sm:p-8 flex justify-center">
+            <div className="w-full max-w-xl bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 sm:p-8 flex justify-center shadow-[var(--shadow-sm)]">
               <CommitsGrid text={repoText} />
             </div>
 
@@ -207,7 +207,7 @@ export function Stats({ playClick, playType }: StatsProps) {
                     playClick();
                     window.open('https://app.mulearn.org/profile/ebinreji@mulearn', '_blank', 'noopener,noreferrer');
                   }}
-                  className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/30 hover:scale-[1.01]"
+                  className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/40 hover:scale-[1.01] shadow-[var(--shadow-sm)]"
                   title="View live profile on μLearn (ebinreji@mulearn)"
                 >
                   <div className="w-10 h-10 rounded-lg border border-[var(--border-color)] bg-transparent flex items-center justify-center text-[var(--color-accent)] shrink-0">
@@ -222,7 +222,7 @@ export function Stats({ playClick, playType }: StatsProps) {
                 </div>
 
                 {/* Students Engaged */}
-                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/30 hover:scale-[1.01]">
+                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/40 hover:scale-[1.01] shadow-[var(--shadow-sm)]">
                   <div className="w-10 h-10 rounded-lg border border-[var(--border-color)] bg-transparent flex items-center justify-center text-[var(--color-accent)] shrink-0">
                     <Users size={18} strokeWidth={1.5} />
                   </div>
@@ -235,7 +235,7 @@ export function Stats({ playClick, playType }: StatsProps) {
                 </div>
 
                 {/* Community Events */}
-                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/30 hover:scale-[1.01]">
+                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/40 hover:scale-[1.01] shadow-[var(--shadow-sm)]">
                   <div className="w-10 h-10 rounded-lg border border-[var(--border-color)] bg-transparent flex items-center justify-center text-[var(--color-accent)] shrink-0">
                     <Calendar size={18} strokeWidth={1.5} />
                   </div>
@@ -253,7 +253,7 @@ export function Stats({ playClick, playType }: StatsProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
                 
                 {/* Hackathon Wins */}
-                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/30 hover:scale-[1.01]">
+                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/40 hover:scale-[1.01] shadow-[var(--shadow-sm)]">
                   <div className="w-10 h-10 rounded-lg border border-[var(--border-color)] bg-transparent flex items-center justify-center text-[var(--color-accent)] shrink-0">
                     <Trophy size={18} strokeWidth={1.5} />
                   </div>
@@ -308,7 +308,7 @@ export function Stats({ playClick, playType }: StatsProps) {
                 </div>
 
                 {/* Volunteer Contributions */}
-                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/30 hover:scale-[1.01]">
+                <div onMouseEnter={playType} onClick={playClick} className="flex flex-col text-left p-5 sm:p-6 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl group cursor-pointer transition-all duration-300 hover:border-[var(--color-accent)]/40 hover:scale-[1.01] shadow-[var(--shadow-sm)]">
                   <div className="w-10 h-10 rounded-lg border border-[var(--border-color)] bg-transparent flex items-center justify-center text-[var(--color-accent)] shrink-0">
                     <Heart size={18} strokeWidth={1.5} />
                   </div>

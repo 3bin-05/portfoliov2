@@ -88,21 +88,23 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
     const handleScroll = () => {
       const aboutEl = document.getElementById("about");
       const contactEl = document.getElementById("contact");
+      const footerEl = document.querySelector("footer");
+      const isBeforeFooter = !footerEl || footerEl.getBoundingClientRect().top > window.innerHeight * 0.92;
       
       if (!aboutEl || !contactEl) {
-        // Fallback: show if scroll > 400px
-        setIsVisible(window.scrollY > 400);
+        // Fallback on subpages (e.g. /about): show after hero scroll, hide when footer enters
+        setIsVisible(window.scrollY > 300 && isBeforeFooter);
         return;
       }
       
       const aboutRect = aboutEl.getBoundingClientRect();
       const contactRect = contactEl.getBoundingClientRect();
       
-      // Visible if About has entered the viewport and Contact ("Let's Collaborate") has not yet entered
+      // Visible if About has entered the viewport and Contact/Footer have not yet entered
       const isPastAbout = aboutRect.top <= window.innerHeight * 0.6;
       const isBeforeContact = contactRect.top >= window.innerHeight * 0.85;
       
-      setIsVisible(isPastAbout && isBeforeContact);
+      setIsVisible(isPastAbout && isBeforeContact && isBeforeFooter);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
