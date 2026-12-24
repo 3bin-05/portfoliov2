@@ -339,19 +339,19 @@ function Stat({
   if (align === "stack") {
     return (
       <div className="min-w-0">
-        <div className="text-[13px] leading-tight" style={{ color: MUTED }}>
+        <div className="text-xs sm:text-[13px] leading-tight" style={{ color: MUTED }}>
           {label}
         </div>
-        <div className="mt-1 flex items-baseline gap-1.5">
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
           <span
             className="font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none"
             style={{ color: accent, fontSize: size, lineHeight: 1, letterSpacing: "-0.02em" }}
           >
             {value}
           </span>
-          <span className="text-[14px]">{unit}</span>
+          <span className="text-xs sm:text-[13px] opacity-85">{unit}</span>
         </div>
-        <div className="mt-0.5 truncate text-[12px]" style={{ color: MUTED }}>
+        <div className="mt-1 text-[11px] sm:text-[12px] leading-snug sm:truncate" style={{ color: MUTED }}>
           {sub}
         </div>
       </div>
@@ -419,8 +419,20 @@ export default function ContributionSkyline({
     return { ...grid, stats: computeStats(grid.cells), months: monthLabels(grid.cells, grid.weeks, locale) }
   }, [data, endKey, seed, weekStart, locale])
 
+  const [isMobile, setIsMobile] = React.useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 639px)").matches : false,
+  )
+  React.useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)")
+    const sync = () => setIsMobile(mq.matches)
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
+
   const [innerView, setInnerView] = React.useState<View>(defaultView)
-  const view = viewProp ?? innerView
+  const rawView = viewProp ?? innerView
+  const view: View = isMobile ? "2d" : rawView
   const setView = (v: View) => {
     if (viewProp === undefined) setInnerView(v)
     onViewChange?.(v)
@@ -436,10 +448,21 @@ export default function ContributionSkyline({
   const [announce, setAnnounce] = React.useState("")
 
   const rootRef = React.useRef<HTMLElement>(null)
+  const scrollWrapRef = React.useRef<HTMLDivElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const tipRef = React.useRef<HTMLDivElement>(null)
   const engine = React.useRef<{ kick: () => void; load: () => void; retheme: () => void; tipWidth: (w: number) => void } | null>(null)
+
+  React.useEffect(() => {
+    if (!isMobile) return
+    const el = scrollWrapRef.current
+    if (!el) return
+    const rafId = requestAnimationFrame(() => {
+      el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth)
+    })
+    return () => cancelAnimationFrame(rafId)
+  }, [isMobile, width])
 
   const plural = unitPlural ?? unit + "s"
   const nf = React.useMemo(() => new Intl.NumberFormat(locale), [locale])
@@ -611,7 +634,8 @@ export default function ContributionSkyline({
       const b3 = extent(camera(1), 1, true)
       const natural = ((b3.maxy - b3.miny) / (b3.maxx - b3.minx)) * (W - 40) + 40
       H3 = Math.max(Math.min(natural, W * 0.72, 620), Math.min(natural, 240))
-      Hmax = Math.ceil(Math.max(H2, H3))
+      const mobileViewport = typeof window !== "undefined" && window.innerWidth < 640
+      Hmax = Math.ceil(mobileViewport ? H2 : Math.max(H2, H3))
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(Hmax * dpr)
       canvas.style.width = W + "px"
@@ -1085,13 +1109,14 @@ export default function ContributionSkyline({
   }, [active, model])
 
   const { stats } = model
+  const dfr = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", year: "2-digit", timeZone: "UTC" }), [locale])
   const range = (a: string | null, b: string | null, withYear = false) => {
     if (!a || !b) return "—"
-    const f = withYear ? dfy : df
+    const f = withYear ? (isMobile ? dfr : dfy) : df
     return f.format(dayMs(a)) + " — " + f.format(dayMs(b))
   }
   const is3d = view === "3d"
-  const corners = showStats && width >= 560
+  const corners = showStats && width >= 560 && !isMobile
   const bigSize = Math.round(Math.max(30, Math.min(56, width * 0.058)))
   const statBlocks = [
     { label: "1 year total", value: nf.format(stats.total), unit: noun(stats.total), sub: range(stats.first, stats.last, true) },
@@ -1103,7 +1128,9 @@ export default function ContributionSkyline({
   const ease = "cubic-bezier(0.65, 0, 0.35, 1)"
   const levelNames = ["No " + plural, "Light", "Moderate", "Heavy", "Heaviest"]
 
-  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · double-click to reset"]
+  const hints = isMobile
+    ? ["Tap a square for details", "Tap a square for details"]
+    : ["Hover a day for details · arrow keys to explore", "Drag to orbit · double-click to reset"]
   const hint = hints[is3d && orbit ? 1 : 0]
 
   return (
@@ -1124,7 +1151,7 @@ export default function ContributionSkyline({
             </>
           )}
         </h3>
-        {showToggle && (
+        {showToggle && !isMobile && (
           <div
             role="group"
             aria-label="Chart view"
@@ -1162,12 +1189,13 @@ export default function ContributionSkyline({
       </header>
 
       <div className="relative rounded-xl border" style={{ borderColor: SURFACE_BORDER }}>
-        <div className="relative px-3 pt-3 sm:px-4 sm:pt-4">
-          <div
-            ref={stageRef}
-            className="relative w-full overflow-hidden rounded-md outline-offset-4 has-[:focus-visible]:outline-2"
-            style={{ height: 150, outlineColor: SURFACE_FG }}
-          >
+        <div ref={scrollWrapRef} className="overflow-x-auto sm:overflow-visible scrollbar-none">
+          <div className="relative min-w-[600px] px-3 pt-7 sm:min-w-0 sm:px-4 sm:pt-4">
+            <div
+              ref={stageRef}
+              className="relative w-full overflow-clip rounded-md outline-offset-4 has-[:focus-visible]:outline-2"
+              style={{ height: 150, outlineColor: SURFACE_FG }}
+            >
             <canvas
               ref={canvasRef}
               tabIndex={0}
@@ -1247,6 +1275,7 @@ export default function ContributionSkyline({
               }}
             />
           </div>
+          </div>
         </div>
 
         {showStats && (
@@ -1261,9 +1290,9 @@ export default function ContributionSkyline({
             }}
           >
             <div className="min-h-0 overflow-hidden">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-4 px-3 pt-4 pb-1 sm:px-4 md:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-5 gap-y-4 px-3 pt-4 pb-2 sm:gap-x-6 sm:px-4 md:grid-cols-4">
                 {statBlocks.map((b) => (
-                  <Stat key={b.label} {...b} accent={theme.accent} size={28} align="stack" />
+                  <Stat key={b.label} {...b} accent={theme.accent} size={isMobile ? 22 : 28} align="stack" />
                 ))}
               </div>
             </div>
