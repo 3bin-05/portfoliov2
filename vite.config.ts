@@ -29,7 +29,7 @@ export default defineConfig({
         "script-src 'self' 'unsafe-inline' https://docs.google.com",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com",
-        "img-src 'self' data: https://www.ebinreji.online https://images.unsplash.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com",
+        "img-src 'self' data: https://www.ebinreji.online https://images.unsplash.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://cdn.jsdelivr.net https://cdn.simpleicons.org https://unpkg.com https://vite.dev https://konvajs.org https://api.iconify.design https://qdrant.tech https://xgboost.ai https://storage.mds.yandex.net https://raw.githubusercontent.com",
         "connect-src 'self' https://formspree.io https://docs.google.com https://*.google.com https://*.googleusercontent.com https://api.github.com https://github-contributions-api.jogruber.de https://mulearn.org ws://localhost:* wss://localhost:*",
         "frame-ancestors 'none'",
         "object-src 'none'",

@@ -4,6 +4,57 @@ interface StackBeltProps {
   playType: () => void;
 }
 
+interface TechItem {
+  name: string;
+  logo: string;
+  darkInvert?: boolean;
+}
+
+const TECH_STACK: TechItem[] = [
+  { name: 'Python', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+  { name: 'JavaScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
+  { name: 'TypeScript', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
+  { name: 'C', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg' },
+  { name: 'Java', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg' },
+  { name: 'HTML5', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
+  { name: 'CSS3', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
+  { name: 'LaTeX', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/latex/latex-original.svg', darkInvert: true },
+  { name: 'Ollama', logo: 'https://cdn.simpleicons.org/ollama', darkInvert: true },
+  { name: 'LM Studio', logo: 'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/lmstudio.svg', darkInvert: true },
+  { name: 'LangGraph', logo: 'https://cdn.simpleicons.org/langgraph' },
+  { name: 'Qwen', logo: 'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/qwen-color.svg' },
+  { name: 'Gemma', logo: 'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemma-color.svg' },
+  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg', darkInvert: true },
+  { name: 'Vite', logo: 'https://vite.dev/logo.svg' },
+  { name: 'Tailwind CSS', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
+  { name: 'Bootstrap', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg' },
+  { name: 'Material UI', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg' },
+  { name: 'Framer Motion', logo: 'https://cdn.simpleicons.org/framer' },
+  { name: 'Konva.js', logo: 'https://konvajs.org/img/icon.png' },
+  { name: 'FastAPI', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg' },
+  { name: 'Flask', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg', darkInvert: true },
+  { name: 'Node.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
+  { name: 'Socket.IO', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg', darkInvert: true },
+  { name: 'Swagger', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg' },
+  { name: 'Firebase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
+  { name: 'Firestore', logo: 'https://api.iconify.design/vscode-icons/file-type-firestore.svg' },
+  { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
+  { name: 'MongoDB', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
+  { name: 'Redis', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg' },
+  { name: 'Qdrant', logo: 'https://qdrant.tech/brand-kit/brand-assets/logo/qdrant-brandmark-primary.svg' },
+  { name: 'PyTorch', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg' },
+  { name: 'TensorFlow', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg' },
+  { name: 'Keras', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg' },
+  { name: 'XGBoost', logo: 'https://xgboost.ai/images/logo/xgboost-logo.svg' },
+  { name: 'CatBoost', logo: 'https://storage.mds.yandex.net/get-devtools-opensource/250854/catboost-logo.png' },
+  { name: 'Pandas', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg' },
+  { name: 'OpenCV', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg' },
+  { name: 'YOLOv8', logo: 'https://raw.githubusercontent.com/ultralytics/assets/main/logo/Ultralytics_Logotype_Original.svg' },
+];
+
+const MARQUEE_ITEMS = [...TECH_STACK, ...TECH_STACK];
+
 export function StackBelt({ playType }: StackBeltProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isActive, setIsActive] = useState(true);
@@ -31,51 +82,13 @@ export function StackBelt({ playType }: StackBeltProps) {
     };
   }, []);
 
-  const row1 = [
-    'React',
-    'JavaScript',
-    'TypeScript',
-    'HTML5 & CSS3',
-    'Tailwind CSS',
-    'Framer Motion',
-    'Postman',
-    'REST API',
-    'React',
-    'JavaScript',
-    'TypeScript',
-    'HTML5 & CSS3',
-    'Tailwind CSS',
-    'Framer Motion',
-    'Postman',
-    'REST API',
-  ];
-
-  const row2 = [
-    'Python',
-    'Python Flask',
-    'C',
-    'Vercel',
-    'Figma',
-    'Notion',
-    'Antigravity',
-    'Google Stitch',
-    'Python',
-    'Python Flask',
-    'C',
-    'Vercel',
-    'Figma',
-    'Notion',
-    'Antigravity',
-    'Google Stitch',
-  ];
-
   return (
     <section
       ref={sectionRef}
       className="w-full py-20 px-6 md:px-12 border-t border-[var(--border-color)] relative z-10 bg-[var(--bg-primary)] overflow-hidden"
     >
       {/* Small Section Header */}
-      <div className="max-w-7xl mx-auto mb-10 text-left">
+      <div className="max-w-7xl mx-auto mb-12 text-left">
         <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] m-0">
           Tools & Ecosystem
         </h2>
@@ -84,50 +97,40 @@ export function StackBelt({ playType }: StackBeltProps) {
         </h3>
       </div>
 
-      {/* Looping Tracks */}
-      <div className="flex flex-col gap-5 w-full">
-        {/* Row 1 - Left to Right scrolling */}
-        <div className="relative flex w-full overflow-hidden py-1">
-          {/* Gradient Fades on edges */}
-          <div className="absolute top-0 bottom-0 left-0 w-16 md:w-32 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
-          <div className="absolute top-0 bottom-0 right-0 w-16 md:w-32 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
+      {/* Single Looping Row */}
+      <div className="relative flex w-full overflow-hidden py-2">
+        {/* Gradient Fades on edges */}
+        <div className="absolute top-0 bottom-0 left-0 w-16 md:w-32 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
+        <div className="absolute top-0 bottom-0 right-0 w-16 md:w-32 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
 
-          <div
-            style={{ animationPlayState: isActive ? 'running' : 'paused' }}
-            className="flex gap-4 shrink-0 animate-[marquee_25s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none cursor-pointer"
-          >
-            {row1.map((item, idx) => (
-              <span
-                key={`r1-${item}-${idx}`}
-                onMouseEnter={playType}
-                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] hover:border-[var(--color-accent)]/50 text-xs md:text-sm font-mono text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors whitespace-nowrap"
-              >
-                {item}
+        <div
+          style={{ animationPlayState: isActive ? 'running' : 'paused' }}
+          className="flex w-max items-center gap-10 pr-10 shrink-0 animate-[marquee_65s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
+        >
+          {MARQUEE_ITEMS.map((item, idx) => (
+            <div
+              key={`${item.name}-${idx}`}
+              onMouseEnter={playType}
+              className="group flex flex-col items-center justify-center gap-3 shrink-0 cursor-pointer select-none px-1 transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <div className="w-10 h-10 flex items-center justify-center shrink-0">
+                <img
+                  src={item.logo}
+                  alt={item.name}
+                  width={40}
+                  height={40}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className={`w-10 h-10 object-contain transition-transform duration-200 group-hover:scale-110 ${
+                    item.darkInvert ? 'logo-invert-dark' : ''
+                  }`}
+                />
+              </div>
+              <span className="text-xs font-mono tracking-wide text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors whitespace-nowrap">
+                {item.name}
               </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 2 - Right to Left scrolling */}
-        <div className="relative flex w-full overflow-hidden py-1">
-          {/* Gradient Fades on edges */}
-          <div className="absolute top-0 bottom-0 left-0 w-16 md:w-32 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
-          <div className="absolute top-0 bottom-0 right-0 w-16 md:w-32 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
-
-          <div
-            style={{ animationPlayState: isActive ? 'running' : 'paused' }}
-            className="flex gap-4 shrink-0 animate-[marquee-reverse_30s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none cursor-pointer"
-          >
-            {row2.map((item, idx) => (
-              <span
-                key={`r2-${item}-${idx}`}
-                onMouseEnter={playType}
-                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] hover:border-[var(--color-accent)]/50 text-xs md:text-sm font-mono text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors whitespace-nowrap"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
