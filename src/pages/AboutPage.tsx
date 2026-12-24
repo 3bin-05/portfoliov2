@@ -78,7 +78,7 @@ export function AboutPage({
         {/* Visual Evidence Column */}
         <div
           className={`lg:col-span-5 bg-[var(--bg-elevated)]/60 border-b lg:border-b-0 lg:border-r border-[var(--border-color)] flex items-center justify-center relative overflow-hidden ${
-            inStack ? 'aspect-[16/10] lg:aspect-auto lg:h-full' : 'aspect-[16/10] lg:aspect-auto lg:min-h-[280px]'
+            inStack ? 'aspect-[6/5] lg:aspect-auto lg:h-full' : 'aspect-[6/5] lg:aspect-auto lg:min-h-[280px]'
           }`}
         >
           {item.mainImage ? (
@@ -119,7 +119,7 @@ export function AboutPage({
                   alt={item.mainImageAlt || item.eventName}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </picture>
             </button>
