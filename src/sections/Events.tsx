@@ -133,7 +133,7 @@ export function Events({ playClick, playType, isDark }: EventsProps) {
 
             {/* Category Filter Segmented Control */}
             <div
-              className="mb-8 inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] w-fit"
+              className="mb-8 flex sm:inline-flex flex-nowrap items-center justify-between sm:justify-start gap-1 sm:gap-1.5 p-1 rounded-full border border-[var(--border-color)] bg-[var(--bg-elevated)] w-full sm:w-fit max-w-full"
               role="group"
               aria-label="Filter experience by category"
             >
@@ -146,7 +146,7 @@ export function Events({ playClick, playType, isDark }: EventsProps) {
                     aria-pressed={isActive}
                     onClick={() => handleFilterChange(tab.id)}
                     onMouseEnter={playType}
-                    className={`px-3.5 sm:px-4 py-1.5 rounded-full font-mono text-[11px] sm:text-xs tracking-wide transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                    className={`flex-1 sm:flex-initial text-center whitespace-nowrap px-2.5 sm:px-4 py-1.5 rounded-full font-mono text-[10.5px] sm:text-xs tracking-normal sm:tracking-wide transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                       isActive
                         ? 'bg-[var(--hero-btn-primary-bg)] text-[var(--hero-btn-primary-text)] font-semibold shadow-xs'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
