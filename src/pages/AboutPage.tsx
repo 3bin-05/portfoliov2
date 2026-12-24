@@ -491,9 +491,146 @@ export function AboutPage({
       {/* SECTION 7 — LOOKING AHEAD */}
       <m.section
         {...sectionReveal}
-        className="border-t border-[var(--border-color)] py-20 sm:py-24 px-6 md:px-12 xl:px-16"
+        className="relative overflow-hidden py-24 sm:py-32 px-6 md:px-12 xl:px-16"
       >
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
+        {/* Top-Right Gold Contour Wave */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 720 420"
+          fill="none"
+          className="pointer-events-none select-none absolute top-0 right-0 w-[300px] sm:w-[480px] lg:w-[680px] h-auto z-0 opacity-90 dark:opacity-100"
+        >
+          <defs>
+            <linearGradient id="la-crest-tr" x1="120" y1="0" x2="720" y2="290" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0" />
+              <stop offset="35%" stopColor="var(--color-accent)" stopOpacity="0.65" />
+              <stop offset="68%" stopColor="#F5E9CE" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0.2" />
+            </linearGradient>
+            <linearGradient id="la-line-tr" x1="40" y1="0" x2="720" y2="340" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0" />
+              <stop offset="45%" stopColor="var(--color-accent)" stopOpacity="0.4" />
+              <stop offset="85%" stopColor="var(--color-accent)" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="la-ambient-tr" cx="76%" cy="28%" r="48%">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+            </radialGradient>
+            <filter id="la-glow-tr" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect width="720" height="420" fill="url(#la-ambient-tr)" />
+
+          {/* Fanning outer contour ripples */}
+          <path d="M 60 -15 C 210 60, 290 140, 440 165 C 570 185, 650 250, 735 340" stroke="url(#la-line-tr)" strokeWidth="0.9" strokeOpacity="0.28" />
+          <path d="M 110 -15 C 250 55, 325 130, 470 155 C 595 175, 665 235, 735 315" stroke="url(#la-line-tr)" strokeWidth="0.95" strokeOpacity="0.34" />
+          <path d="M 160 -15 C 285 50, 360 120, 495 145 C 615 168, 678 220, 735 292" stroke="url(#la-line-tr)" strokeWidth="1" strokeOpacity="0.42" />
+          <path d="M 210 -15 C 325 46, 392 108, 520 135 C 632 158, 690 205, 735 268" stroke="url(#la-line-tr)" strokeWidth="1.05" strokeOpacity="0.52" />
+          <path d="M 265 -15 C 365 42, 428 96, 548 124 C 650 148, 702 188, 735 245" stroke="url(#la-line-tr)" strokeWidth="1.15" strokeOpacity="0.62" />
+
+          {/* Luminous primary golden ridge */}
+          <path
+            d="M 320 -15 C 405 38, 465 86, 575 114 C 668 138, 712 175, 735 224"
+            stroke="url(#la-crest-tr)"
+            strokeWidth="2.1"
+            filter="url(#la-glow-tr)"
+          />
+
+          {/* Inner upper contour lines */}
+          <path d="M 380 -15 C 455 32, 505 74, 602 102 C 682 125, 718 160, 735 200" stroke="url(#la-line-tr)" strokeWidth="1.05" strokeOpacity="0.55" />
+          <path d="M 445 -15 C 505 26, 545 62, 628 88 C 694 110, 722 142, 735 178" stroke="url(#la-line-tr)" strokeWidth="0.95" strokeOpacity="0.4" />
+          <path d="M 510 -15 C 555 20, 588 48, 655 72 C 705 90, 726 118, 735 152" stroke="url(#la-line-tr)" strokeWidth="0.85" strokeOpacity="0.28" />
+          <path d="M 575 -15 C 610 14, 635 34, 682 54 C 716 68, 728 92, 735 124" stroke="url(#la-line-tr)" strokeWidth="0.8" strokeOpacity="0.2" />
+
+          {/* Subtle golden dust flecks */}
+          <circle cx="520" cy="48" r="1.2" fill="var(--color-accent)" fillOpacity="0.55" />
+          <circle cx="610" cy="72" r="0.9" fill="var(--color-accent)" fillOpacity="0.45" />
+          <circle cx="430" cy="95" r="0.8" fill="var(--color-accent)" fillOpacity="0.35" />
+          <circle cx="665" cy="148" r="1.1" fill="var(--color-accent)" fillOpacity="0.5" />
+          <circle cx="570" cy="182" r="0.8" fill="var(--color-accent)" fillOpacity="0.3" />
+        </svg>
+
+        {/* Bottom-Left Gold Contour Wave */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 720 420"
+          fill="none"
+          className="pointer-events-none select-none absolute bottom-0 left-0 w-[300px] sm:w-[480px] lg:w-[680px] h-auto z-0 opacity-90 dark:opacity-100"
+        >
+          <defs>
+            <linearGradient id="la-crest-bl" x1="0" y1="145" x2="620" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.4" />
+              <stop offset="32%" stopColor="#F5E9CE" stopOpacity="0.95" />
+              <stop offset="68%" stopColor="var(--color-accent)" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="la-line-bl" x1="0" y1="90" x2="700" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.25" />
+              <stop offset="40%" stopColor="var(--color-accent)" stopOpacity="0.5" />
+              <stop offset="80%" stopColor="var(--color-accent)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="la-ambient-bl" cx="24%" cy="74%" r="48%">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+            </radialGradient>
+            <filter id="la-glow-bl" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect width="720" height="420" fill="url(#la-ambient-bl)" />
+
+          {/* Upper soft contour ripples */}
+          <path d="M -20 75 C 95 95, 165 185, 295 255 C 425 325, 535 325, 690 435" stroke="url(#la-line-bl)" strokeWidth="0.85" strokeOpacity="0.24" />
+          <path d="M -20 105 C 100 128, 168 205, 285 270 C 410 340, 520 345, 650 435" stroke="url(#la-line-bl)" strokeWidth="0.95" strokeOpacity="0.34" />
+          <path d="M -20 132 C 102 155, 170 225, 275 288 C 395 358, 500 365, 610 435" stroke="url(#la-line-bl)" strokeWidth="1.05" strokeOpacity="0.46" />
+          <path d="M -20 156 C 102 178, 172 245, 265 304 C 378 372, 475 385, 570 435" stroke="url(#la-line-bl)" strokeWidth="1.15" strokeOpacity="0.6" />
+
+          {/* Luminous primary golden ridge */}
+          <path
+            d="M -20 178 C 98 198, 172 262, 256 320 C 358 388, 450 404, 530 435"
+            stroke="url(#la-crest-bl)"
+            strokeWidth="2.1"
+            filter="url(#la-glow-bl)"
+          />
+
+          {/* Lower corner ripples */}
+          <path d="M -20 205 C 92 225, 165 282, 245 338 C 335 402, 420 416, 488 435" stroke="url(#la-line-bl)" strokeWidth="1.1" strokeOpacity="0.56" />
+          <path d="M -20 236 C 85 256, 155 304, 232 358 C 308 412, 385 424, 445 435" stroke="url(#la-line-bl)" strokeWidth="1" strokeOpacity="0.44" />
+          <path d="M -20 272 C 78 290, 142 328, 215 378 C 282 422, 345 430, 400 435" stroke="url(#la-line-bl)" strokeWidth="0.9" strokeOpacity="0.32" />
+          <path d="M -20 310 C 68 326, 126 355, 195 398 C 248 428, 302 432, 350 435" stroke="url(#la-line-bl)" strokeWidth="0.85" strokeOpacity="0.22" />
+
+          {/* Subtle golden dust flecks */}
+          <circle cx="92" cy="195" r="1.2" fill="var(--color-accent)" fillOpacity="0.55" />
+          <circle cx="155" cy="242" r="0.9" fill="var(--color-accent)" fillOpacity="0.45" />
+          <circle cx="240" cy="345" r="1.1" fill="var(--color-accent)" fillOpacity="0.5" />
+          <circle cx="330" cy="382" r="0.85" fill="var(--color-accent)" fillOpacity="0.35" />
+          <circle cx="460" cy="395" r="0.9" fill="var(--color-accent)" fillOpacity="0.3" />
+        </svg>
+
+        {/* Seamless top & bottom edge fades into adjacent sections */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-40 bg-gradient-to-b from-[var(--bg-primary)] via-[var(--bg-primary)]/90 to-transparent z-[1]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-40 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/90 to-transparent z-[1]"
+        />
+
+        <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--color-accent)] block mb-3">
             Looking Ahead
           </span>
