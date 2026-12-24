@@ -374,7 +374,7 @@ export function Stats({ playClick, playType }: StatsProps) {
         {/* Full-Width GitHub Contribution Graph (2D Heatmap / 3D Skyline Toggle) */}
         <div className="mt-14 w-full">
           <ContributionSkyline
-            data={contributions}
+            data={contributions ?? []}
             defaultView="2d"
             palette={{
               light: ['#9be9a8', '#40c463', '#30a14e', '#216e39'],

@@ -89,8 +89,10 @@ export const CommitsGrid = ({ text }: { text: string }) => {
           <div
             key={index}
             className={cn(
-              `border border-[var(--border-color)] h-full w-full aspect-square rounded-[4px] sm:rounded-[3px]`,
-              isHighlighted ? "animate-highlight" : "",
+              `h-full w-full aspect-square rounded-[3px] sm:rounded-[3px]`,
+              isHighlighted
+                ? "animate-highlight border-0"
+                : "border border-[var(--border-color)]",
               shouldFlash ? "animate-flash" : "",
               !isHighlighted && !shouldFlash ? "bg-[var(--bg-primary)]" : ""
             )}
