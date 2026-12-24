@@ -34,6 +34,17 @@ export function AboutPage({
 }: AboutPageProps) {
   const prefersReducedMotion = useReducedMotion();
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -67,7 +78,7 @@ export function AboutPage({
         {/* Visual Evidence Column */}
         <div
           className={`lg:col-span-5 bg-[var(--bg-elevated)]/60 border-b lg:border-b-0 lg:border-r border-[var(--border-color)] flex items-center justify-center relative overflow-hidden ${
-            inStack ? 'h-[240px] sm:h-[280px] lg:h-full' : 'min-h-[220px] sm:min-h-[260px]'
+            inStack ? 'aspect-[16/10] lg:aspect-auto lg:h-full' : 'aspect-[16/10] lg:aspect-auto lg:min-h-[280px]'
           }`}
         >
           {item.mainImage ? (
@@ -108,7 +119,7 @@ export function AboutPage({
                   alt={item.mainImageAlt || item.eventName}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </picture>
             </button>
@@ -395,26 +406,32 @@ export function AboutPage({
             </p>
           </div>
 
-          <ScrollStack
-            useWindowScroll={true}
-            smoothScroll={false}
-            stackPosition="14%"
-            itemDistance={48}
-            itemStackDistance={22}
-            itemScale={0.04}
-            baseScale={0.86}
-            dimAmount={0.18}
-            holdDistance={120}
-          >
-            {competitionPodiums.map((item) => (
-              <ScrollStackItem
-                key={item.id}
-                itemClassName="overflow-hidden border border-[var(--border-color)] bg-[var(--bg-card)]"
-              >
-                {renderAchievementCard(item, true)}
-              </ScrollStackItem>
-            ))}
-          </ScrollStack>
+          {isDesktop ? (
+            <ScrollStack
+              useWindowScroll={true}
+              smoothScroll={false}
+              stackPosition="14%"
+              itemDistance={96}
+              itemStackDistance={22}
+              itemScale={0.04}
+              baseScale={0.86}
+              dimAmount={0.18}
+              holdDistance={120}
+            >
+              {competitionPodiums.map((item) => (
+                <ScrollStackItem
+                  key={item.id}
+                  itemClassName="overflow-hidden border border-[var(--border-color)] bg-[var(--bg-card)]"
+                >
+                  {renderAchievementCard(item, true)}
+                </ScrollStackItem>
+              ))}
+            </ScrollStack>
+          ) : (
+            <div className="space-y-6">
+              {competitionPodiums.map((item) => renderAchievementCard(item, false))}
+            </div>
+          )}
 
           {/* Separate Category for Scenario-Based / Group Discussion Win */}
           {nonHackathonAwards.length > 0 && (
