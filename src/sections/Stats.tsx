@@ -370,7 +370,19 @@ export function Stats({ playClick, playType }: StatsProps) {
                     >
                       TERRACODE '26
                     </a>,{' '}
-                    <span className="text-[var(--color-accent)] font-medium">Prism '26</span>,{' '}
+                    <a
+                      href="/Hackathons/prism.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        playClick();
+                      }}
+                      className="text-[var(--color-accent)] hover:underline font-medium cursor-pointer"
+                      title="View Prism '26 Certificate"
+                    >
+                      Prism '26
+                    </a>,{' '}
                     <a
                       href="/Hackathons/Astra26.pdf"
                       target="_blank"

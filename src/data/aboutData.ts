@@ -167,6 +167,7 @@ export const achievementsList: AchievementRecord[] = [
     mainImageAvifSrcSet: `${prism480Avif} 480w, ${prism960Avif} 960w`,
     mainImageWebpSrcSet: `${prism480Webp} 480w, ${prism960Webp} 960w`,
     mainImageAlt: "Prism '26 — 2nd Place at College of Engineering Aranmula",
+    certificateUrl: '/Hackathons/prism.pdf',
   },
   {
     id: 'astra-26',
