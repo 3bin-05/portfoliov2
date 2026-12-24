@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { CommitsGrid } from '@/components/ui/commits-grid';
+import ContributionSkyline, { type ContributionDay } from '@/components/ui/contribution-skyline';
 import { Compass, Zap, Users, Calendar, Heart, Trophy } from 'lucide-react';
 
 interface StatsProps {
@@ -60,6 +61,18 @@ export function CountUp({ end, duration = 2000, suffix = '' }: CountUpProps) {
 export function Stats({ playClick, playType }: StatsProps) {
   const [repoCount, setRepoCount] = useState<number | null>(null);
   const [commitCount, setCommitCount] = useState<number | null>(null);
+  const [contributions, setContributions] = useState<ContributionDay[] | undefined>(() => {
+    try {
+      const cached = localStorage.getItem('gh_contribs_3bin_05');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return undefined;
+  });
   const [karmaCount, setKarmaCount] = useState<number>(() => {
     try {
       const cached = localStorage.getItem('mulearn_karma_k');
@@ -127,6 +140,34 @@ export function Stats({ playClick, playType }: StatsProps) {
       })
       .catch((err) => {
         console.error('Error fetching commit count from GitHub:', err);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetch('https://github-contributions-api.jogruber.de/v4/3bin-05?y=last')
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to fetch contribution history');
+        return res.json();
+      })
+      .then((data) => {
+        if (data && Array.isArray(data.contributions)) {
+          const days: ContributionDay[] = data.contributions
+            .filter((d: unknown): d is { date: string; count: number } =>
+              Boolean(d && typeof d === 'object' && typeof (d as ContributionDay).date === 'string')
+            )
+            .map((d: { date: string; count: number }) => ({ date: d.date, count: Number(d.count) || 0 }));
+          if (days.length > 0) {
+            setContributions(days);
+            try {
+              localStorage.setItem('gh_contribs_3bin_05', JSON.stringify(days));
+            } catch {
+              // ignore
+            }
+          }
+        }
+      })
+      .catch((err) => {
+        console.error('Error fetching GitHub contributions:', err);
       });
   }, []);
 
@@ -328,6 +369,19 @@ export function Stats({ playClick, playType }: StatsProps) {
             </div>
           </div>
 
+        </div>
+
+        {/* Full-Width GitHub Contribution Graph (2D Heatmap / 3D Skyline Toggle) */}
+        <div className="mt-14 w-full">
+          <ContributionSkyline
+            data={contributions}
+            defaultView="2d"
+            palette={{
+              light: ['#9be9a8', '#40c463', '#30a14e', '#216e39'],
+              dark: ['#2c2518', '#584a32', '#907954', '#DCCFB3'],
+            }}
+            onCellClick={() => playClick()}
+          />
         </div>
       </div>
     </section>
