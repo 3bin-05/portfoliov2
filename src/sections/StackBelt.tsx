@@ -1,75 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  ArrowLeftRight,
-  BookOpenCheck,
-  Bot,
-  Component,
-  Cpu,
-  Database,
-  FileCheck2,
-  FileCode2,
-  FileSpreadsheet,
-  FileText,
-  Fish,
-  FolderSearch,
-  GitFork,
-  Globe,
-  KeyRound,
-  Layers,
-  LayoutTemplate,
-  MousePointerClick,
-  Network,
-  QrCode,
-  Radar,
-  ScanText,
-  Search,
-  SearchCode,
-  ShieldAlert,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Terminal,
-  Trees,
-  Users,
-  Webhook,
-  type LucideIcon,
-} from 'lucide-react';
-import { TECH_STACK_ITEMS, type ConceptIconKey } from '@/data/techStack';
-
-const CONCEPT_ICONS: Record<ConceptIconKey, LucideIcon> = {
-  database: Database,
-  webhook: Webhook,
-  websockets: ArrowLeftRight,
-  searchCode: SearchCode,
-  sparkles: Sparkles,
-  trees: Trees,
-  smartphone: Smartphone,
-  layers: Layers,
-  cpu: Cpu,
-  bookOpen: BookOpenCheck,
-  bot: Bot,
-  network: Network,
-  terminal: Terminal,
-  layout: LayoutTemplate,
-  mousePointer: MousePointerClick,
-  component: Component,
-  gitFork: GitFork,
-  users: Users,
-  radar: Radar,
-  shieldAlert: ShieldAlert,
-  globe: Globe,
-  search: Search,
-  folderSearch: FolderSearch,
-  shieldCheck: ShieldCheck,
-  fish: Fish,
-  keyRound: KeyRound,
-  scanText: ScanText,
-  fileText: FileText,
-  fileCode: FileCode2,
-  fileSpreadsheet: FileSpreadsheet,
-  fileCheck: FileCheck2,
-  qrCode: QrCode,
-};
 
 interface StackBeltProps {
   playType: () => void;
@@ -78,7 +7,6 @@ interface StackBeltProps {
 export function StackBelt({ playType }: StackBeltProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [isActive, setIsActive] = useState(true);
-  const loopItems = [...TECH_STACK_ITEMS, ...TECH_STACK_ITEMS];
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -103,6 +31,44 @@ export function StackBelt({ playType }: StackBeltProps) {
     };
   }, []);
 
+  const row1 = [
+    'React',
+    'JavaScript',
+    'TypeScript',
+    'HTML5 & CSS3',
+    'Tailwind CSS',
+    'Framer Motion',
+    'Postman',
+    'REST API',
+    'React',
+    'JavaScript',
+    'TypeScript',
+    'HTML5 & CSS3',
+    'Tailwind CSS',
+    'Framer Motion',
+    'Postman',
+    'REST API',
+  ];
+
+  const row2 = [
+    'Python',
+    'Python Flask',
+    'C',
+    'Vercel',
+    'Figma',
+    'Notion',
+    'Antigravity',
+    'Google Stitch',
+    'Python',
+    'Python Flask',
+    'C',
+    'Vercel',
+    'Figma',
+    'Notion',
+    'Antigravity',
+    'Google Stitch',
+  ];
+
   return (
     <section
       ref={sectionRef}
@@ -111,61 +77,57 @@ export function StackBelt({ playType }: StackBeltProps) {
       {/* Small Section Header */}
       <div className="max-w-7xl mx-auto mb-10 text-left">
         <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] m-0">
-          Tools &amp; Ecosystem
+          Tools & Ecosystem
         </h2>
         <h3 className="font-serif text-2xl md:text-3xl font-light text-[var(--text-primary)] mt-1">
           Things I Build With
         </h3>
       </div>
 
-      {/* Single Big Looping Marquee Belt — Official Logos & Concept Icons + Names */}
-      <div className="relative flex w-full overflow-hidden py-3">
-        {/* Subtle Edge Gradient Fades */}
-        <div className="absolute top-0 bottom-0 left-0 w-12 sm:w-20 md:w-28 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
-        <div className="absolute top-0 bottom-0 right-0 w-12 sm:w-20 md:w-28 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
+      {/* Looping Tracks */}
+      <div className="flex flex-col gap-5 w-full">
+        {/* Row 1 - Left to Right scrolling */}
+        <div className="relative flex w-full overflow-hidden py-1">
+          {/* Gradient Fades on edges */}
+          <div className="absolute top-0 bottom-0 left-0 w-16 md:w-32 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 right-0 w-16 md:w-32 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
 
-        <div
-          style={{ animationPlayState: isActive ? 'running' : 'paused' }}
-          className="flex items-start gap-8 sm:gap-11 pr-8 sm:pr-11 w-max shrink-0 animate-[marquee_150s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
-        >
-          {loopItems.map((item, idx) => {
-            const Icon = item.iconKey ? CONCEPT_ICONS[item.iconKey] : null;
-            return (
-              <div
-                key={`${item.name}-${idx}`}
+          <div
+            style={{ animationPlayState: isActive ? 'running' : 'paused' }}
+            className="flex gap-4 shrink-0 animate-[marquee_25s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none cursor-pointer"
+          >
+            {row1.map((item, idx) => (
+              <span
+                key={`r1-${item}-${idx}`}
                 onMouseEnter={playType}
-                title={`${item.name} · ${item.category}`}
-                className="group flex flex-col items-center justify-start gap-2.5 px-1 py-1 shrink-0 select-none cursor-pointer"
+                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] hover:border-[var(--color-accent)]/50 text-xs md:text-sm font-mono text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors whitespace-nowrap"
               >
-                <div className="w-9 h-9 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  {item.logo ? (
-                    <img
-                      src={item.logo}
-                      alt={item.name}
-                      width={36}
-                      height={36}
-                      loading="lazy"
-                      decoding="async"
-                      className={`w-9 h-9 object-contain shrink-0 ${
-                        item.darkInvert ? 'logo-invert-dark' : ''
-                      }`}
-                    />
-                  ) : Icon ? (
-                    <Icon
-                      size={30}
-                      strokeWidth={1.75}
-                      color={item.iconColor === 'currentColor' ? undefined : item.iconColor}
-                      className={item.iconColor === 'currentColor' ? 'text-[var(--text-primary)]' : undefined}
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                </div>
-                <span className="font-mono text-[11px] sm:text-xs font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] whitespace-nowrap text-center transition-colors duration-200">
-                  {item.name}
-                </span>
-              </div>
-            );
-          })}
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2 - Right to Left scrolling */}
+        <div className="relative flex w-full overflow-hidden py-1">
+          {/* Gradient Fades on edges */}
+          <div className="absolute top-0 bottom-0 left-0 w-16 md:w-32 bg-gradient-to-r from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 right-0 w-16 md:w-32 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
+
+          <div
+            style={{ animationPlayState: isActive ? 'running' : 'paused' }}
+            className="flex gap-4 shrink-0 animate-[marquee-reverse_30s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none cursor-pointer"
+          >
+            {row2.map((item, idx) => (
+              <span
+                key={`r2-${item}-${idx}`}
+                onMouseEnter={playType}
+                className="px-6 py-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-hover)] hover:border-[var(--color-accent)]/50 text-xs md:text-sm font-mono text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors whitespace-nowrap"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
