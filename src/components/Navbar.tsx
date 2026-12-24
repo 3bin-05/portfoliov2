@@ -3,6 +3,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Sun, Moon, User, Briefcase, GraduationCap, Award, Camera, Mail } from 'lucide-react';
 import { NavBar as TubelightNavBar, type NavItem } from './ui/tubelight-navbar';
 import { ThemeToggle } from './ui/theme-toggle';
+import { triggerDeferredReveal } from './DeferredSection';
 
 interface NavbarProps {
   playClick: () => void;
@@ -73,7 +74,7 @@ export function Navbar({
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     playClick();
-    setIsOpen(false);
+    triggerDeferredReveal();
     setIsOpen(false);
     if (activePath !== '/' && onNavigateHome) {
       onNavigateHome(href);
@@ -119,6 +120,7 @@ export function Navbar({
               items={tubelightItems}
               activeTab={activeTabName}
               onTabChange={(_name, url) => {
+                triggerDeferredReveal();
                 const target = document.querySelector(url);
                 if (target) {
                   target.scrollIntoView({ behavior: 'smooth' });

@@ -253,8 +253,13 @@ async function fetchWithFetch(sheetId: string, sheetName: string): Promise<GVizR
   return JSON.parse(rawText.substring(jsonStart, jsonEnd + 1));
 }
 
+const projectsMemoryCache = new Map<string, { data: Project[]; ts: number }>();
+const inFlightProjectFetches = new Map<string, Promise<Project[]>>();
+const PROJECTS_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+
 /**
- * Dynamically fetches 100% of portfolio projects from Google Sheets with JSONP + fetch fallback.
+ * Dynamically fetches 100% of portfolio projects from Google Sheets with
+ * request deduplication, short session cache, and JSONP + fetch fallback.
  */
 export async function fetchProjectsFromSheet(
   sheetId: string = SHEET_ID,
@@ -264,20 +269,40 @@ export async function fetchProjectsFromSheet(
     throw new Error('VITE_PROJECTS_SHEET_ID is not configured');
   }
 
-  let gvizData: GVizResponse | null = null;
-
-  // 1. Try JSONP (bypasses browser CORS preflight & restrictions)
-  try {
-    gvizData = await fetchWithJSONP(sheetId, sheetName);
-  } catch (jsonpErr) {
-    console.warn('JSONP fetch attempt failed, trying fetch API:', jsonpErr);
-    // 2. Fallback to native fetch
-    gvizData = await fetchWithFetch(sheetId, sheetName);
+  const cacheKey = `${sheetId}:${sheetName}`;
+  const cached = projectsMemoryCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts < PROJECTS_CACHE_TTL) {
+    return cached.data;
   }
 
-  if (!gvizData) {
-    throw new Error('Unable to retrieve data from Google Sheets');
+  const existing = inFlightProjectFetches.get(cacheKey);
+  if (existing) {
+    return existing;
   }
 
-  return parseGVizData(gvizData);
+  const request = (async () => {
+    let gvizData: GVizResponse | null = null;
+
+    // 1. Try JSONP (bypasses browser CORS preflight & restrictions)
+    try {
+      gvizData = await fetchWithJSONP(sheetId, sheetName);
+    } catch (jsonpErr) {
+      console.warn('JSONP fetch attempt failed, trying fetch API:', jsonpErr);
+      // 2. Fallback to native fetch
+      gvizData = await fetchWithFetch(sheetId, sheetName);
+    }
+
+    if (!gvizData) {
+      throw new Error('Unable to retrieve data from Google Sheets');
+    }
+
+    const parsed = parseGVizData(gvizData);
+    projectsMemoryCache.set(cacheKey, { data: parsed, ts: Date.now() });
+    return parsed;
+  })().finally(() => {
+    inFlightProjectFetches.delete(cacheKey);
+  });
+
+  inFlightProjectFetches.set(cacheKey, request);
+  return request;
 }

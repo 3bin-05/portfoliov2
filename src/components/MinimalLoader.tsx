@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { m } from 'framer-motion';
 
 interface MinimalLoaderProps {
@@ -6,29 +6,46 @@ interface MinimalLoaderProps {
 }
 
 export function MinimalLoader({ onComplete }: MinimalLoaderProps) {
-  const [progress, setProgress] = useState(0);
+  const percentRef = useRef<HTMLSpanElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Standard duration of 3.5 seconds (3500ms) for high speed load under the 8-second limit
     const duration = 3500;
-    const startTime = Date.now();
+    const startTime = performance.now();
+    let rafId = 0;
+    let completeTimeout: number | undefined;
+    let lastPct = -1;
 
-    const timer = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const calculatedProgress = Math.min(Math.floor((elapsed / duration) * 100), 100);
-      
-      setProgress(calculatedProgress);
+    const frame = (now: number) => {
+      const elapsed = now - startTime;
+      const pct = Math.min(Math.floor((elapsed / duration) * 100), 100);
 
-      if (calculatedProgress >= 100) {
-        clearInterval(timer);
-        // Add a tiny delay at 100% to feel deliberate and complete
-        setTimeout(() => {
+      if (pct !== lastPct) {
+        lastPct = pct;
+        if (percentRef.current) {
+          percentRef.current.textContent = `${pct.toString().padStart(3, '0')}%`;
+        }
+        if (barRef.current) {
+          barRef.current.style.transform = `scaleX(${pct / 100})`;
+        }
+      }
+
+      if (pct >= 100) {
+        completeTimeout = window.setTimeout(() => {
           onComplete();
         }, 300);
+        return;
       }
-    }, 30);
 
-    return () => clearInterval(timer);
+      rafId = requestAnimationFrame(frame);
+    };
+
+    rafId = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (completeTimeout) clearTimeout(completeTimeout);
+    };
   }, [onComplete]);
 
   return (
@@ -52,18 +69,19 @@ export function MinimalLoader({ onComplete }: MinimalLoaderProps) {
         {/* Large Playfair Serif Numbers */}
         <div className="relative flex flex-col items-center">
           <span
+            ref={percentRef}
             className="text-5xl md:text-7xl font-light text-[var(--color-accent)] tracking-tight font-serif transition-colors duration-500"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
-            {progress.toString().padStart(3, '0')}%
+            000%
           </span>
           
           {/* Accent-colored expanding timeline line */}
           <div className="w-[120px] h-[1px] bg-[var(--border-color)] mt-4 relative overflow-hidden transition-colors duration-500">
-            <m.div
-              className="absolute left-0 top-0 h-full bg-[var(--color-accent)] transition-colors duration-500"
-              style={{ width: `${progress}%` }}
-              transition={{ ease: 'easeOut', duration: 0.1 }}
+            <div
+              ref={barRef}
+              className="absolute inset-0 h-full bg-[var(--color-accent)] origin-left transition-transform duration-100 ease-out"
+              style={{ transform: 'scaleX(0)' }}
             />
           </div>
         </div>

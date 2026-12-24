@@ -3,6 +3,7 @@ import { m, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ArrowDown, Download } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { ThemePullCord } from '../components/ThemePullCord';
+import { triggerDeferredReveal } from '../components/DeferredSection';
 
 interface HeroProfileProps {
   isDark: boolean;
@@ -45,6 +46,7 @@ export function HeroProfile({
   const handleScroll = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     playClick();
+    triggerDeferredReveal();
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });

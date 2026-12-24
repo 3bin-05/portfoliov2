@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+
 const ebImage = '/eb.webp';
 
 interface KineticProfileProps {
@@ -6,12 +8,37 @@ interface KineticProfileProps {
 }
 
 export function KineticProfile({ playClick, playType }: KineticProfileProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isActive, setIsActive] = useState(true);
   // Staggered durations for rows to create depth
   const rowDurations = [25, 32, 22, 28, 35, 24, 30];
   const repeatingText = "EBIN REJI EBIN REJI EBIN REJI EBIN REJI EBIN REJI ";
 
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    let inView = true;
+    const sync = () => setIsActive(inView && document.visibilityState === 'visible');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        sync();
+      },
+      { rootMargin: '120px 0px', threshold: 0 }
+    );
+    observer.observe(el);
+    document.addEventListener('visibilitychange', sync);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
   return (
-    <div className="relative flex justify-center items-center w-full max-w-2xl mx-auto min-h-[350px]">
+    <div ref={containerRef} className="relative flex justify-center items-center w-full max-w-2xl mx-auto min-h-[350px]">
       {/* Keyframe Injection for Kinetic Scroll */}
       <style>
         {`
@@ -43,6 +70,7 @@ export function KineticProfile({ playClick, playType }: KineticProfileProps) {
                   className="flex will-change-transform"
                   style={{
                     animation: `kinetic-scroll ${duration}s linear infinite ${isReverse ? 'reverse' : 'normal'}`,
+                    animationPlayState: isActive ? 'running' : 'paused',
                   }}
                 >
                   <span className="pr-8">{repeatingText}</span>

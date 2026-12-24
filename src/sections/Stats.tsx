@@ -58,117 +58,169 @@ export function CountUp({ end, duration = 2000, suffix = '' }: CountUpProps) {
   return <span ref={ref}>{count}{suffix}</span>;
 }
 
-export function Stats({ playClick, playType }: StatsProps) {
-  const [repoCount, setRepoCount] = useState<number | null>(null);
-  const [commitCount, setCommitCount] = useState<number | null>(null);
-  const [contributions, setContributions] = useState<ContributionDay[] | undefined>(() => {
-    try {
-      const cached = localStorage.getItem('gh_contribs_3bin_05');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+const STATS_CACHE_TTL = 30 * 60 * 1000; // 30 minutes
+
+function readCachedStat<T>(key: string, validate: (val: unknown) => val is T): { value: T; fresh: boolean } | null {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && 'v' in parsed && 'ts' in parsed) {
+      if (validate(parsed.v)) {
+        return { value: parsed.v, fresh: Date.now() - Number(parsed.ts) < STATS_CACHE_TTL };
       }
-    } catch {
-      // ignore
+      return null;
     }
-    return undefined;
+    if (validate(parsed)) {
+      return { value: parsed, fresh: false };
+    }
+  } catch {
+    // ignore malformed storage
+  }
+  return null;
+}
+
+function writeCachedStat(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify({ v: value, ts: Date.now() }));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function Stats({ playClick, playType }: StatsProps) {
+  const [repoCount, setRepoCount] = useState<number | null>(() => {
+    return readCachedStat('gh_repos_3bin_05', (v): v is number => typeof v === 'number' && v > 0)?.value ?? null;
+  });
+  const [commitCount, setCommitCount] = useState<number | null>(() => {
+    return readCachedStat('gh_commits_3bin_05', (v): v is number => typeof v === 'number' && v > 0)?.value ?? null;
+  });
+  const [contributions, setContributions] = useState<ContributionDay[] | undefined>(() => {
+    return (
+      readCachedStat(
+        'gh_contribs_3bin_05',
+        (v): v is ContributionDay[] => Array.isArray(v) && v.length > 0
+      )?.value ?? undefined
+    );
   });
   const [karmaCount, setKarmaCount] = useState<number>(() => {
-    try {
-      const cached = localStorage.getItem('mulearn_karma_k');
-      if (cached) {
-        const val = parseInt(cached, 10);
-        if (!isNaN(val) && val > 0) return val;
-      }
-    } catch {
-      // ignore
-    }
-    return 35; // Fallback based on verified live profile (35,060+ karma)
+    return readCachedStat('mulearn_karma_k', (v): v is number => typeof v === 'number' && v > 0)?.value ?? 35;
   });
 
   useEffect(() => {
-    fetch('https://mulearn.org/api/v1/dashboard/profile/user-profile/ebinreji@mulearn/')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch μLearn profile');
-        return res.json();
-      })
-      .then((data) => {
-        const karma = data?.response?.karma;
-        if (typeof karma === 'number' && karma > 0) {
-          const inK = Math.floor(karma / 1000);
-          setKarmaCount(inK);
-          try {
-            localStorage.setItem('mulearn_karma_k', inK.toString());
-          } catch {
-            // ignore
-          }
-        }
-      })
-      .catch((err) => {
-        console.error('Error fetching karma from μLearn:', err);
-      });
-  }, []);
+    const controller = new AbortController();
+    const { signal } = controller;
 
-  useEffect(() => {
-    fetch('https://api.github.com/users/3bin-05')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch user repositories');
-        return res.json();
-      })
-      .then((data) => {
-        if (data && typeof data.public_repos === 'number') {
-          setRepoCount(data.public_repos);
-        }
-      })
-      .catch((err) => {
-        console.error('Error fetching repo count from GitHub:', err);
-      });
-  }, []);
+    const tasks: Promise<void>[] = [];
 
-  useEffect(() => {
-    fetch('https://api.github.com/search/commits?q=author:3bin-05', {
-      headers: { Accept: 'application/vnd.github.cloak-preview+json' },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch commit count');
-        return res.json();
-      })
-      .then((data) => {
-        if (data && typeof data.total_count === 'number') {
-          setCommitCount(data.total_count);
-        }
-      })
-      .catch((err) => {
-        console.error('Error fetching commit count from GitHub:', err);
-      });
-  }, []);
-
-  useEffect(() => {
-    fetch('https://github-contributions-api.jogruber.de/v4/3bin-05?y=last')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch contribution history');
-        return res.json();
-      })
-      .then((data) => {
-        if (data && Array.isArray(data.contributions)) {
-          const days: ContributionDay[] = data.contributions
-            .filter((d: unknown): d is { date: string; count: number } =>
-              Boolean(d && typeof d === 'object' && typeof (d as ContributionDay).date === 'string')
-            )
-            .map((d: { date: string; count: number }) => ({ date: d.date, count: Number(d.count) || 0 }));
-          if (days.length > 0) {
-            setContributions(days);
-            try {
-              localStorage.setItem('gh_contribs_3bin_05', JSON.stringify(days));
-            } catch {
-              // ignore
+    const karmaCached = readCachedStat('mulearn_karma_k', (v): v is number => typeof v === 'number' && v > 0);
+    if (!karmaCached?.fresh) {
+      tasks.push(
+        fetch('https://mulearn.org/api/v1/dashboard/profile/user-profile/ebinreji@mulearn/', { signal })
+          .then((res) => {
+            if (!res.ok) throw new Error('Failed to fetch μLearn profile');
+            return res.json();
+          })
+          .then((data) => {
+            const karma = data?.response?.karma;
+            if (typeof karma === 'number' && karma > 0) {
+              const inK = Math.floor(karma / 1000);
+              setKarmaCount(inK);
+              writeCachedStat('mulearn_karma_k', inK);
             }
-          }
-        }
-      })
-      .catch((err) => {
-        console.error('Error fetching GitHub contributions:', err);
-      });
+          })
+          .catch((err) => {
+            if ((err as Error).name !== 'AbortError') {
+              console.error('Error fetching karma from μLearn:', err);
+            }
+          })
+      );
+    }
+
+    const reposCached = readCachedStat('gh_repos_3bin_05', (v): v is number => typeof v === 'number' && v > 0);
+    if (!reposCached?.fresh) {
+      tasks.push(
+        fetch('https://api.github.com/users/3bin-05', { signal })
+          .then((res) => {
+            if (!res.ok) throw new Error('Failed to fetch user repositories');
+            return res.json();
+          })
+          .then((data) => {
+            if (data && typeof data.public_repos === 'number') {
+              setRepoCount(data.public_repos);
+              writeCachedStat('gh_repos_3bin_05', data.public_repos);
+            }
+          })
+          .catch((err) => {
+            if ((err as Error).name !== 'AbortError') {
+              console.error('Error fetching repo count from GitHub:', err);
+            }
+          })
+      );
+    }
+
+    const commitsCached = readCachedStat('gh_commits_3bin_05', (v): v is number => typeof v === 'number' && v > 0);
+    if (!commitsCached?.fresh) {
+      tasks.push(
+        fetch('https://api.github.com/search/commits?q=author:3bin-05', {
+          headers: { Accept: 'application/vnd.github.cloak-preview+json' },
+          signal,
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error('Failed to fetch commit count');
+            return res.json();
+          })
+          .then((data) => {
+            if (data && typeof data.total_count === 'number') {
+              setCommitCount(data.total_count);
+              writeCachedStat('gh_commits_3bin_05', data.total_count);
+            }
+          })
+          .catch((err) => {
+            if ((err as Error).name !== 'AbortError') {
+              console.error('Error fetching commit count from GitHub:', err);
+            }
+          })
+      );
+    }
+
+    const contribsCached = readCachedStat(
+      'gh_contribs_3bin_05',
+      (v): v is ContributionDay[] => Array.isArray(v) && v.length > 0
+    );
+    if (!contribsCached?.fresh) {
+      tasks.push(
+        fetch('https://github-contributions-api.jogruber.de/v4/3bin-05?y=last', { signal })
+          .then((res) => {
+            if (!res.ok) throw new Error('Failed to fetch contribution history');
+            return res.json();
+          })
+          .then((data) => {
+            if (data && Array.isArray(data.contributions)) {
+              const days: ContributionDay[] = data.contributions
+                .filter((d: unknown): d is { date: string; count: number } =>
+                  Boolean(d && typeof d === 'object' && typeof (d as ContributionDay).date === 'string')
+                )
+                .map((d: { date: string; count: number }) => ({ date: d.date, count: Number(d.count) || 0 }));
+              if (days.length > 0) {
+                setContributions(days);
+                writeCachedStat('gh_contribs_3bin_05', days);
+              }
+            }
+          })
+          .catch((err) => {
+            if ((err as Error).name !== 'AbortError') {
+              console.error('Error fetching GitHub contributions:', err);
+            }
+          })
+      );
+    }
+
+    if (tasks.length > 0) {
+      void Promise.allSettled(tasks);
+    }
+
+    return () => controller.abort();
   }, []);
 
   const repoText = `${repoCount ?? 81} REPOS`;

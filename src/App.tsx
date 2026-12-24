@@ -6,6 +6,7 @@ import { useSound } from './hooks/useSound';
 import { BrowserShell } from './components/BrowserShell';
 import { Navbar } from './components/Navbar';
 import { CustomCursor } from './components/CustomCursor';
+import { DeferredSection, triggerDeferredReveal } from './components/DeferredSection';
 import { HeroProfile } from './sections/HeroProfile';
 import { MinimalLoader } from './components/MinimalLoader';
 import { SocialLinks } from './components/ui/social-links';
@@ -35,7 +36,17 @@ function App() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isCopyrightOpen, setIsCopyrightOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [currentPath, setCurrentPath] = useState<string>(() => normalizePath(window.location.pathname));
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktopViewport(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const { playClick, playType } = useSound(isLoaded);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -92,6 +103,7 @@ function App() {
     }
 
     if (hash) {
+      triggerDeferredReveal();
       setTimeout(() => {
         const el = document.querySelector(hash);
         if (el) {
@@ -110,6 +122,7 @@ function App() {
   const handleMobileScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     playClick();
+    triggerDeferredReveal();
     if (currentPath !== '/') {
       navigateTo('/', href);
       return;
@@ -211,34 +224,36 @@ function App() {
         <div className="relative z-10 w-full">
           {currentPath === '/about' ? (
             <>
-              <Navbar
-                playClick={playClick}
-                playType={playType}
-                isDark={isDark}
-                toggleTheme={toggleTheme}
-                activePath={currentPath}
-                onNavigateHome={(hash) => navigateTo('/', hash)}
-              />
-
-              <Suspense fallback={null}>
-                <StaggeredMenu
-                  className="md:hidden"
-                  isFixed={true}
-                  position="right"
-                  items={menuItems}
-                  socialItems={socialItems}
-                  displaySocials={false}
-                  displayItemNumbering={true}
-                  menuButtonColor="var(--text-primary)"
-                  openMenuButtonColor="var(--text-primary)"
-                  changeMenuColorOnOpen={false}
-                  colors={['var(--bg-elevated)', 'var(--color-accent)']}
-                  accentColor="var(--color-accent)"
+              {isDesktopViewport ? (
+                <Navbar
+                  playClick={playClick}
+                  playType={playType}
                   isDark={isDark}
-                  onThemeToggle={toggleTheme}
-                  onLogoClick={() => navigateTo('/')}
+                  toggleTheme={toggleTheme}
+                  activePath={currentPath}
+                  onNavigateHome={(hash) => navigateTo('/', hash)}
                 />
-              </Suspense>
+              ) : (
+                <Suspense fallback={null}>
+                  <StaggeredMenu
+                    className="md:hidden"
+                    isFixed={true}
+                    position="right"
+                    items={menuItems}
+                    socialItems={socialItems}
+                    displaySocials={false}
+                    displayItemNumbering={true}
+                    menuButtonColor="var(--text-primary)"
+                    openMenuButtonColor="var(--text-primary)"
+                    changeMenuColorOnOpen={false}
+                    colors={['var(--bg-elevated)', 'var(--color-accent)']}
+                    accentColor="var(--color-accent)"
+                    isDark={isDark}
+                    onThemeToggle={toggleTheme}
+                    onLogoClick={() => navigateTo('/')}
+                  />
+                </Suspense>
+              )}
 
               <div className="relative z-10 bg-[var(--bg-primary)]">
                 <Suspense fallback={
@@ -257,34 +272,36 @@ function App() {
             </>
           ) : (
             <BrowserShell playClick={playClick} playType={playType}>
-              <Navbar 
-                playClick={playClick} 
-                playType={playType} 
-                isDark={isDark}
-                toggleTheme={toggleTheme}
-                activePath={currentPath}
-                onNavigateHome={(hash) => navigateTo('/', hash)}
-              />
-              
-              <Suspense fallback={null}>
-                <StaggeredMenu
-                  className="md:hidden"
-                  isFixed={true}
-                  position="right"
-                  items={menuItems}
-                  socialItems={socialItems}
-                  displaySocials={false}
-                  displayItemNumbering={true}
-                  menuButtonColor="var(--text-primary)"
-                  openMenuButtonColor="var(--text-primary)"
-                  changeMenuColorOnOpen={false}
-                  colors={['var(--bg-elevated)', 'var(--color-accent)']}
-                  accentColor="var(--color-accent)"
+              {isDesktopViewport ? (
+                <Navbar 
+                  playClick={playClick} 
+                  playType={playType} 
                   isDark={isDark}
-                  onThemeToggle={toggleTheme}
-                  onLogoClick={() => navigateTo('/')}
+                  toggleTheme={toggleTheme}
+                  activePath={currentPath}
+                  onNavigateHome={(hash) => navigateTo('/', hash)}
                 />
-              </Suspense>
+              ) : (
+                <Suspense fallback={null}>
+                  <StaggeredMenu
+                    className="md:hidden"
+                    isFixed={true}
+                    position="right"
+                    items={menuItems}
+                    socialItems={socialItems}
+                    displaySocials={false}
+                    displayItemNumbering={true}
+                    menuButtonColor="var(--text-primary)"
+                    openMenuButtonColor="var(--text-primary)"
+                    changeMenuColorOnOpen={false}
+                    colors={['var(--bg-elevated)', 'var(--color-accent)']}
+                    accentColor="var(--color-accent)"
+                    isDark={isDark}
+                    onThemeToggle={toggleTheme}
+                    onLogoClick={() => navigateTo('/')}
+                  />
+                </Suspense>
+              )}
 
               {/* Portfolio Body Sections */}
               <div className="relative z-10 bg-[var(--bg-primary)] border-t border-[var(--border-color)]">
@@ -295,42 +312,58 @@ function App() {
                     onMoreAboutClick={() => navigateTo('/about')}
                   />
                 </Suspense>
-                <Suspense fallback={null}>
-                  <StackBelt playType={playType} />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <Stats playClick={playClick} playType={playType} />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <Works playClick={playClick} playType={playType} />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <LearningArchive playClick={playClick} playType={playType} />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <Events playClick={playClick} playType={playType} isDark={isDark} />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <MomentsAndMakes playClick={playClick} playType={playType} />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <Contact playClick={playClick} playType={playType} onContactClick={() => setIsContactOpen(true)} />
-                </Suspense>
+                <DeferredSection minHeight="320px">
+                  <Suspense fallback={null}>
+                    <StackBelt playType={playType} />
+                  </Suspense>
+                </DeferredSection>
+                <DeferredSection id="stats" minHeight="780px">
+                  <Suspense fallback={null}>
+                    <Stats playClick={playClick} playType={playType} />
+                  </Suspense>
+                </DeferredSection>
+                <DeferredSection id="works" minHeight="800px">
+                  <Suspense fallback={null}>
+                    <Works playClick={playClick} playType={playType} />
+                  </Suspense>
+                </DeferredSection>
+                <DeferredSection id="learning" minHeight="560px">
+                  <Suspense fallback={null}>
+                    <LearningArchive playClick={playClick} playType={playType} />
+                  </Suspense>
+                </DeferredSection>
+                <DeferredSection id="events" minHeight="720px">
+                  <Suspense fallback={null}>
+                    <Events playClick={playClick} playType={playType} isDark={isDark} />
+                  </Suspense>
+                </DeferredSection>
+                <DeferredSection id="moments" minHeight="900px">
+                  <Suspense fallback={null}>
+                    <MomentsAndMakes playClick={playClick} playType={playType} />
+                  </Suspense>
+                </DeferredSection>
+                <DeferredSection id="contact" minHeight="540px">
+                  <Suspense fallback={null}>
+                    <Contact playClick={playClick} playType={playType} onContactClick={() => setIsContactOpen(true)} />
+                  </Suspense>
+                </DeferredSection>
               </div>
             </BrowserShell>
           )}
 
           {/* Footer outside BrowserShell */}
-          <Suspense fallback={null}>
-            <Footer
-              playClick={playClick}
-              playType={playType}
-              onContactClick={() => setIsContactOpen(true)}
-              onCopyrightClick={() => setIsCopyrightOpen(true)}
-              activePath={currentPath}
-              onNavigateHome={(hash) => navigateTo('/', hash)}
-            />
-          </Suspense>
+          <DeferredSection minHeight="340px" rootMargin="950px 0px">
+            <Suspense fallback={null}>
+              <Footer
+                playClick={playClick}
+                playType={playType}
+                onContactClick={() => setIsContactOpen(true)}
+                onCopyrightClick={() => setIsCopyrightOpen(true)}
+                activePath={currentPath}
+                onNavigateHome={(hash) => navigateTo('/', hash)}
+              />
+            </Suspense>
+          </DeferredSection>
         </div>
       </div>
 

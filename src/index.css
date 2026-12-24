@@ -320,3 +320,18 @@ a.rounded-full:not(.no-gold-hover):hover svg {
   stroke: var(--accent-fg, #050505) !important;
   transition: color 0.3s ease, stroke 0.3s ease !important;
 }
+
+/* Monochrome black brand logos invert only in dark mode so colors stay crisp */
+.logo-invert-dark {
+  filter: invert(0.95);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) .logo-invert-dark {
+    filter: none;
+  }
+}
+
+:root.light .logo-invert-dark {
+  filter: none;
+}
