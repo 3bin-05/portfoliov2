@@ -105,28 +105,28 @@ export function StackBelt({ playType }: StackBeltProps) {
 
         <div
           style={{ animationPlayState: isActive ? 'running' : 'paused' }}
-          className="flex w-max items-center gap-10 pr-10 shrink-0 animate-[marquee_65s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
+          className="flex w-max items-center gap-12 pr-12 md:gap-14 md:pr-14 shrink-0 animate-[marquee_70s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
         >
           {MARQUEE_ITEMS.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
               onMouseEnter={playType}
-              className="group flex flex-col items-center justify-center gap-3 shrink-0 cursor-pointer select-none px-1 transition-transform duration-200 hover:-translate-y-0.5"
+              className="group flex flex-col items-center justify-center gap-3.5 shrink-0 cursor-pointer select-none px-1 transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <div className="w-10 h-10 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center shrink-0">
                 <img
                   src={item.logo}
                   alt={item.name}
-                  width={40}
-                  height={40}
+                  width={56}
+                  height={56}
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className={`w-10 h-10 object-contain transition-transform duration-200 group-hover:scale-110 ${
+                  className={`w-12 h-12 md:w-14 md:h-14 object-contain transition-transform duration-200 group-hover:scale-110 ${
                     item.darkInvert ? 'logo-invert-dark' : ''
                   }`}
                 />
               </div>
-              <span className="text-xs font-mono tracking-wide text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors whitespace-nowrap">
+              <span className="text-sm md:text-base font-mono tracking-wide text-[var(--text-primary)] group-hover:text-[var(--color-accent)] transition-colors whitespace-nowrap">
                 {item.name}
               </span>
             </div>
