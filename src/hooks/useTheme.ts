@@ -11,8 +11,18 @@ function getSystemTheme(): Theme {
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
+    try {
+      // Clear any legacy persistent localStorage theme so fresh visits always follow browser theme (Auto)
+      if (localStorage.getItem('theme')) {
+        localStorage.removeItem('theme');
+      }
+      const sessionOverride = sessionStorage.getItem('theme_session');
+      if (sessionOverride === 'light' || sessionOverride === 'dark') {
+        return sessionOverride;
+      }
+    } catch {
+      // ignore storage access issues
+    }
     return getSystemTheme();
   });
 
@@ -36,15 +46,17 @@ export function useTheme() {
     metaColorScheme.setAttribute('content', theme);
   }, [theme]);
 
-  // Keep in sync with OS/browser theme changes unless the user manually chose a theme
+  // Sync automatically whenever the OS/browser theme preference changes
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
     const handleChange = (e: MediaQueryListEvent) => {
-      const saved = localStorage.getItem('theme');
-      if (saved !== 'light' && saved !== 'dark') {
-        setTheme(e.matches ? 'light' : 'dark');
+      try {
+        sessionStorage.removeItem('theme_session');
+      } catch {
+        // ignore
       }
+      setTheme(e.matches ? 'light' : 'dark');
     };
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
@@ -54,7 +66,11 @@ export function useTheme() {
     const applyToggle = () => {
       setTheme((prev) => {
         const next: Theme = prev === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('theme', next);
+        try {
+          sessionStorage.setItem('theme_session', next);
+        } catch {
+          // ignore
+        }
         return next;
       });
     };
